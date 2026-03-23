@@ -1,0 +1,11 @@
+^cran-comments\.md$
+^README\.md$
+^\.github$
+^data-raw$
+^\.Rhistory$
+^\.RData$
+^\.Rproj\.user$
+^.*\.Rproj$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

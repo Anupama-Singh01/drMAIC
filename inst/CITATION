@@ -1,0 +1,55 @@
+citHeader("To cite drMAIC in publications, please use:")
+
+bibentry(
+  bibtype  = "Manual",
+  title    = "drMAIC: Doubly Robust Matching-Adjusted Indirect Comparison for Health Technology Appraisal",
+  author   = person("HEOR Statistician"),
+  year     = "2024",
+  note     = "R package version 0.1.0",
+  url      = "https://github.com/heor/drMAIC",
+  textVersion = paste(
+    "drMAIC (2024).",
+    "drMAIC: Doubly Robust Matching-Adjusted Indirect Comparison for HTA.",
+    "R package version 0.1.0.",
+    "https://github.com/heor/drMAIC"
+  )
+)
+
+bibentry(
+  bibtype  = "Article",
+  title    = "Methods for population-adjusted indirect comparisons in health technology appraisal",
+  author   = c(person("Antonio", "Remiro-Azocar"),
+               person("Anna", "Heath"),
+               person("Gianluca", "Baio")),
+  journal  = "Medical Decision Making",
+  year     = "2022",
+  volume   = "42",
+  number   = "3",
+  pages    = "386--401",
+  doi      = "10.1177/0272989X211064892",
+  textVersion = paste(
+    "Remiro-Azocar A, Heath A, Baio G (2022).",
+    "Methods for population-adjusted indirect comparisons in health technology appraisal.",
+    "Medical Decision Making, 42(3), 386-401."
+  )
+)
+
+bibentry(
+  bibtype  = "TechReport",
+  title    = "Methods for population-adjusted indirect comparisons in submissions to NICE",
+  author   = c(person("David M.", "Phillippo"),
+               person("Tony E.", "Ades"),
+               person("Sofia", "Dias"),
+               person("Sylwia", "Bujkiewicz"),
+               person("Sofia", "Dias"),
+               person("Nicky J.", "Welton")),
+  institution = "NICE Decision Support Unit",
+  year     = "2016",
+  note     = "Technical Support Document 18",
+  url      = "https://www.sheffield.ac.uk/nice-dsu",
+  textVersion = paste(
+    "Phillippo DM, Ades AE, Dias S, et al. (2016).",
+    "Methods for population-adjusted indirect comparisons in submissions to NICE.",
+    "NICE DSU Technical Support Document 18."
+  )
+)
