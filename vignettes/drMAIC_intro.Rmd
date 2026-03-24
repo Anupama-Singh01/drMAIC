@@ -11,7 +11,7 @@ vignette: >
   %\VignetteIndexEntry{Doubly Robust MAIC for HTA: A Complete Worked Example}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
-bibliography: references.bib
+#bibliography: references.bib
 ---
 
 ```{r setup, include=FALSE}

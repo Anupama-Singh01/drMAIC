@@ -15,7 +15,7 @@
 #' outcome regression steps, providing honest uncertainty quantification for
 #' the doubly robust estimator.
 #'
-#' **Bootstrap CI methods (per Efron & Tibshirani, 1993):**
+#' **Bootstrap CI methods (per Efron and Tibshirani, 1993):**
 #' - **Percentile**: uses the 2.5th and 97.5th percentiles of the bootstrap distribution.
 #' - **BCa** (Bias-Corrected and Accelerated): adjusts for bias and skewness.
 #'   Recommended method per ISPOR guidance.
@@ -49,7 +49,7 @@
 #'
 #' @references
 #' Efron B, Tibshirani RJ. (1993). *An Introduction to the Bootstrap.*
-#' Chapman & Hall/CRC.
+#' Chapman and Hall/CRC.
 #'
 #' Phillippo DM, et al. (2016). *NICE DSU TSD 18*.
 #'
@@ -238,7 +238,7 @@ print.maic_bootstrap <- function(x, ...) {
       title    = "Bootstrap Distribution: DR-MAIC ITC",
       subtitle = sprintf("R = %d replicates | %s CIs shown as dashed lines",
                          nrow(boot_df), toupper(ci_type)),
-      x        = sprintf("ITC (%s) — Bootstrap Distribution", eff_m),
+      x        = sprintf("ITC (%s) - Bootstrap Distribution", eff_m),
       y        = "Count",
       caption  = "Reference: NICE DSU TSD 18 | Bootstrap CI per Efron & Tibshirani (1993)"
     ) +

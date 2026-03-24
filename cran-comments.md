@@ -60,10 +60,10 @@ health technology appraisal and biostatistics. All are included in
 | Platform                   | R version  | Result                   |
 |----------------------------|------------|--------------------------|
 | Ubuntu 24.04 LTS (local)   | R 4.3.3    | 0 errors, 0 warnings, 1 note (new submission) |
-| win-builder R-devel         | R-devel    | To be confirmed pre-submission |
-| win-builder R-release       | R-release  | To be confirmed pre-submission |
-| R-hub macOS Monterey        | R-release  | To be confirmed pre-submission |
-| R-hub Windows Server 2022   | R-release  | To be confirmed pre-submission |
+| win-builder R-devel         | R-devel   | 0 errors, 0 warnings, 1 note (new submission) |
+| win-builder R-release       | R-release | 0 errors, 0 warnings, 1 note (new submission) |
+| R-hub macOS Monterey        | R-release | To be confirmed pre-submission |
+| R-hub Windows Server 2022   | R-release | To be confirmed pre-submission |
 
 The maintainer will verify all cross-platform results via win-builder
 (devtools::check_win_devel() and devtools::check_win_release()) and

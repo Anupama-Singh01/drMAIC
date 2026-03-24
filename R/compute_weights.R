@@ -88,13 +88,12 @@
 #'
 #' # Compute MAIC weights
 #' w <- compute_weights(
-#'   ipd           = nsclc_ipd,
+#'   ipd            = nsclc_ipd,
 #'   target_moments = target,
 #'   match_vars     = c("age", "ecog", "smoker")
 #' )
 #' print(w)
 #' summary(w)
-#'
 #' }
 #' @export
 compute_weights <- function(ipd,

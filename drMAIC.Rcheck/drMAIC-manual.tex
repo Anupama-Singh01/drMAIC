@@ -1,0 +1,1000 @@
+\nonstopmode{}
+\documentclass[a4paper]{book}
+\usepackage[times,inconsolata,hyper]{Rd}
+\usepackage{makeidx}
+\makeatletter\@ifl@t@r\fmtversion{2018/04/01}{}{\usepackage[utf8]{inputenc}}\makeatother
+% \usepackage{graphicx} % @USE GRAPHICX@
+\makeindex{}
+\begin{document}
+\chapter*{}
+\begin{center}
+{\textbf{\huge Package `drMAIC'}}
+\par\bigskip{\large \today}
+\end{center}
+\ifthenelse{\boolean{Rd@use@hyper}}{\hypersetup{pdftitle = {drMAIC: Doubly Robust Matching-Adjusted Indirect Comparison for HTA}}}{}
+\ifthenelse{\boolean{Rd@use@hyper}}{\hypersetup{pdfauthor = {Anupama Singh}}}{}
+\begin{description}
+\raggedright{}
+\item[Title]\AsIs{Doubly Robust Matching-Adjusted Indirect Comparison for HTA}
+\item[Version]\AsIs{0.1.0}
+\item[Description]\AsIs{Implements Doubly Robust Matching-Adjusted Indirect Comparison 
+(DR-MAIC) for population-adjusted indirect treatment comparisons in health 
+technology appraisal (HTA). The package provides: (1) standard MAIC via 
+entropy balancing / exponential tilting; (2) augmented/doubly robust MAIC 
+combining inverse probability weighting with outcome regression; (3) 
+comprehensive covariate balance diagnostics including standardised mean 
+differences, Love plots, and effective sample size; (4) sensitivity analyses 
+including E-values, weight trimming, and variable exclusion analyses; (5) 
+bootstrap confidence intervals; and (6) submission-ready outputs aligned with 
+NICE Decision Support Unit Technical Support Document 18, Cochrane Handbook 
+guidance on indirect comparisons, and ISPOR best practice guidelines.
+Supports binary (risk difference, risk ratio, odds ratio) and time-to-event 
+(hazard ratio) outcomes.}
+\item[License]\AsIs{GPL (>= 3)}
+\item[Encoding]\AsIs{UTF-8}
+\item[Roxygen]\AsIs{list(markdown = TRUE)}
+\item[RoxygenNote]\AsIs{7.3.3}
+\item[Depends]\AsIs{R (>= 4.0.0)}
+\item[Imports]\AsIs{stats, survival, boot, ggplot2}
+\item[Suggests]\AsIs{knitr, rmarkdown, testthat (>= 3.0.0)}
+\item[VignetteBuilder]\AsIs{knitr}
+\item[Config/testthat/edition]\AsIs{3}
+\item[LazyData]\AsIs{true}
+\item[URL]\AsIs{}\url{https://github.com/Anupama-Singh01/drMAIC}\AsIs{}
+\item[BugReports]\AsIs{}\url{https://github.com/Anupama-Singh01/drMAIC/issues}\AsIs{}
+\item[NeedsCompilation]\AsIs{no}
+\item[Author]\AsIs{Anupama Singh [aut, cre]}
+\item[Maintainer]\AsIs{Anupama Singh }\email{anupama.singh@pharmacoevidence.com}\AsIs{}
+\end{description}
+\Rdcontents{Contents}
+\HeaderA{drMAIC-package}{drMAIC: Doubly Robust Matching-Adjusted Indirect Comparison}{drMAIC.Rdash.package}
+\aliasA{drMAIC}{drMAIC-package}{drMAIC}
+\keyword{internal}{drMAIC-package}
+%
+\begin{Description}
+The \code{drMAIC} package implements doubly robust (DR) and standard MAIC
+methods for population-adjusted indirect treatment comparisons (ITC) in
+health technology appraisal (HTA). It is designed for settings where:
+\begin{itemize}
+
+\item{} One trial provides individual patient data (IPD)
+\item{} One or more comparators provide only aggregate data (AgD)
+\item{} A population-adjusted ITC is required for payer/HTA submissions
+
+\end{itemize}
+
+\end{Description}
+%
+\begin{Section}{Core workflow}
+
+\begin{enumerate}
+
+\item{} \strong{\code{\LinkA{compute\_weights()}{compute.Rul.weights}}}: Estimate MAIC weights via entropy balancing
+\item{} \strong{\code{\LinkA{dr\_maic()}{dr.Rul.maic}}}: Compute standard MAIC, STC, and DR-MAIC estimates
+\item{} \strong{\code{\LinkA{maic\_diagnostics()}{maic.Rul.diagnostics}}}: Assess covariate balance and weight quality
+\item{} \strong{\code{\LinkA{bootstrap\_ci()}{bootstrap.Rul.ci}}}: Non-parametric bootstrap confidence intervals
+\item{} \strong{\code{\LinkA{sensitivity\_analysis()}{sensitivity.Rul.analysis}}}: E-values, trimming, LOVO analyses
+\item{} \strong{\code{\LinkA{nice\_report()}{nice.Rul.report}}}: NICE/HTA submission-ready formatted output
+
+\end{enumerate}
+
+\end{Section}
+%
+\begin{Section}{Statistical methods}
+
+The doubly robust estimator combines inverse probability weighting (MAIC)
+with outcome regression (STC/g-computation):
+\deqn{\hat\theta_{DR} = \hat\theta_{STC} + \sum_i \omega_i(Y_i - \hat m(X_i))}{}
+This estimator is consistent if either the weight model or the outcome
+regression model is correctly specified.
+\end{Section}
+%
+\begin{Section}{Guideline alignment}
+
+\begin{itemize}
+
+\item{} \strong{NICE DSU TSD 18}: Weight estimation, ESS, balance assessment
+\item{} \strong{Cochrane Handbook Chapter 23}: Transitivity, consistency assumptions
+\item{} \strong{ISPOR Task Force}: Sensitivity analysis, uncertainty reporting
+\item{} \strong{Remiro-Azocar et al. (2022)}: DR estimation framework
+
+\end{itemize}
+
+\end{Section}
+%
+\begin{Author}
+\strong{Maintainer}: Anupama Singh \email{anupama.singh@pharmacoevidence.com}
+
+\end{Author}
+%
+\begin{References}
+Phillippo DM, Ades AE, Dias S, et al. (2016).
+\emph{NICE DSU Technical Support Document 18}.
+
+Remiro-Azocar A, Heath A, Baio G. (2022).
+Methods for population-adjusted indirect comparisons in HTA.
+\emph{Statistics in Medicine}, 41(28), 5558-5569.
+
+Signorovitch JE, Wu EQ, Yu AP, et al. (2010).
+Comparative effectiveness without head-to-head trials.
+\emph{PharmacoEconomics}, 28(10), 935-945.
+\end{References}
+%
+\begin{SeeAlso}
+Useful links:
+\begin{itemize}
+
+\item{} \url{https://github.com/Anupama-Singh01/drMAIC}
+\item{} Report bugs at \url{https://github.com/Anupama-Singh01/drMAIC/issues}
+
+\end{itemize}
+
+
+\end{SeeAlso}
+\HeaderA{bootstrap\_ci}{Bootstrap Confidence Intervals for DR-MAIC}{bootstrap.Rul.ci}
+%
+\begin{Description}
+Computes non-parametric bootstrap confidence intervals for the DR-MAIC
+indirect treatment comparison estimate. Three interval types are available:
+percentile, basic (Hall), and bias-corrected and accelerated (BCa).
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+bootstrap_ci(
+  dr_maic_result,
+  R = 1000L,
+  ci_type = c("bca", "perc", "norm"),
+  alpha = 0.05,
+  seed = NULL,
+  parallel = FALSE,
+  verbose = TRUE
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{dr\_maic\_result}] An object of class \code{"dr\_maic"} from \code{\LinkA{dr\_maic()}{dr.Rul.maic}}.
+
+\item[\code{R}] Integer; number of bootstrap replicates. Default 1000.
+Use R >= 2000 for stable BCa intervals.
+
+\item[\code{ci\_type}] Character; bootstrap CI type: \code{"bca"} (default), \code{"perc"},
+or \code{"norm"}.
+
+\item[\code{alpha}] Numeric; significance level. Default 0.05.
+
+\item[\code{seed}] Integer; random seed for reproducibility.
+
+\item[\code{parallel}] Logical; use parallel computation if \code{parallel} package
+is available. Default \code{FALSE}.
+
+\item[\code{verbose}] Logical; show progress. Default \code{TRUE}.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Details}
+\strong{Bootstrap procedure:}
+The IPD are resampled with replacement B times. For each bootstrap replicate:
+\begin{enumerate}
+
+\item{} MAIC weights are recomputed on the resampled IPD.
+\item{} The DR-MAIC estimator is evaluated.
+\item{} The ITC is computed.
+
+\end{enumerate}
+
+
+Bootstrap resampling captures variance from both the weight estimation and
+outcome regression steps, providing honest uncertainty quantification for
+the doubly robust estimator.
+
+\strong{Bootstrap CI methods (per Efron and Tibshirani, 1993):}
+\begin{itemize}
+
+\item{} \strong{Percentile}: uses the 2.5th and 97.5th percentiles of the bootstrap distribution.
+\item{} \strong{BCa} (Bias-Corrected and Accelerated): adjusts for bias and skewness.
+Recommended method per ISPOR guidance.
+\item{} \strong{Normal}: uses bootstrap standard error with normal quantiles.
+
+\end{itemize}
+
+
+\strong{NICE guidance alignment:} NICE DSU TSD 18 recommends bootstrap CIs for
+MAIC to capture parameter uncertainty from the weight estimation step.
+\end{Details}
+%
+\begin{Value}
+A list of class \code{"maic\_bootstrap"} containing:
+\begin{description}
+
+\item[\code{ci\_maic}] Bootstrap CI for standard MAIC ITC.
+\item[\code{ci\_stc}] Bootstrap CI for STC ITC.
+\item[\code{ci\_dr}] Bootstrap CI for DR-MAIC ITC.
+\item[\code{se\_boot\_dr}] Bootstrap SE for DR-MAIC.
+\item[\code{boot\_distribution}] Data frame of bootstrap replicate estimates.
+\item[\code{boot\_plot}] ggplot2 bootstrap distribution plot.
+\item[\code{ci\_type}] CI type used.
+\item[\code{R}] Number of bootstrap replicates.
+
+\end{description}
+
+\end{Value}
+%
+\begin{References}
+Efron B, Tibshirani RJ. (1993). \emph{An Introduction to the Bootstrap.}
+Chapman and Hall/CRC.
+
+Phillippo DM, et al. (2016). \emph{NICE DSU TSD 18}.
+\end{References}
+%
+\begin{Examples}
+\begin{ExampleCode}
+
+data(nsclc_ipd); data(nsclc_agd)
+w   <- compute_weights(nsclc_ipd,
+         c(age = nsclc_agd$mean_age, ecog = nsclc_agd$prop_ecog1,
+           smoker = nsclc_agd$prop_smoker), c("age","ecog","smoker"))
+res <- dr_maic(w, "response", "binary",
+               comparator_estimate = nsclc_agd$response_rate,
+               comparator_se       = nsclc_agd$response_se)
+boot_res <- bootstrap_ci(res, R = 500, seed = 42)
+print(boot_res)
+boot_res$boot_plot
+
+
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{check\_assumptions}{Check Assumptions for DR-MAIC}{check.Rul.assumptions}
+%
+\begin{Description}
+Runs a structured check of the key assumptions required for valid DR-MAIC
+inference, aligned with NICE DSU TSD 18 and Cochrane guidance.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+check_assumptions(
+  maic_weights,
+  dr_maic_result = NULL,
+  ess_threshold = 30,
+  smd_threshold = 0.1
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{maic\_weights}] A \code{maic\_weights} object from \code{\LinkA{compute\_weights()}{compute.Rul.weights}}.
+
+\item[\code{dr\_maic\_result}] Optional \code{dr\_maic} object for outcome model checks.
+
+\item[\code{ess\_threshold}] Minimum acceptable ESS\% threshold. Default 30.
+
+\item[\code{smd\_threshold}] Maximum acceptable |SMD| after weighting. Default 0.1.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Value}
+A data frame summarising assumption check results (invisibly).
+Prints a structured checklist to the console.
+\end{Value}
+\HeaderA{compute\_weights}{Compute MAIC Weights via Entropy Balancing}{compute.Rul.weights}
+%
+\begin{Description}
+Estimates matching-adjusted indirect comparison (MAIC) weights by solving
+the entropy balancing / exponential tilting problem. Weights are chosen so
+that the weighted moments of the IPD covariates match the aggregate data (AgD)
+target moments. The method follows the approach described in Signorovitch et al.
+(2010) and formalised by Phillippo et al. (2016) and NICE DSU TSD 18.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+compute_weights(
+  ipd,
+  target_moments,
+  match_vars = NULL,
+  match_var_types = NULL,
+  optimizer = "BFGS",
+  maxit = 10000L,
+  verbose = TRUE
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{ipd}] A data frame of individual patient data from the index trial.
+Must contain the covariates listed in \code{match\_vars}.
+
+\item[\code{target\_moments}] A named numeric vector or list of target aggregate
+statistics (means, and optionally variances/proportions) from the comparator
+study AgD. Names must match column names in \code{ipd}.
+
+\item[\code{match\_vars}] Character vector of covariate names to match. If \code{NULL},
+uses all names in \code{target\_moments}.
+
+\item[\code{match\_var\_types}] Named character vector specifying the type of each
+matching variable: \code{"mean"} (continuous, match on mean),
+\code{"mean\_sd"} (continuous, match on mean AND standard deviation via
+second moment), or \code{"proportion"} (binary, match on proportion).
+Defaults to \code{"mean"} for all variables.
+
+\item[\code{optimizer}] Optimisation algorithm passed to \code{\LinkA{stats::optim()}{stats::optim()}}.
+Default \code{"BFGS"}. Use \code{"Nelder-Mead"} if BFGS fails to converge.
+
+\item[\code{maxit}] Maximum iterations for optimiser. Default 10000.
+
+\item[\code{verbose}] Logical; print convergence information. Default \code{TRUE}.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Details}
+\strong{Statistical method:}
+Given individual patient data (IPD) from study A (index trial) with covariates
+\eqn{X_i, i=1,\ldots,n}{} and target aggregate statistics \eqn{\bar{X}_{target}}{}
+from study B (comparator), MAIC weights are defined by exponential tilting:
+
+\deqn{w_i = \exp(X_i^\top \hat{\lambda})}{}
+
+where \eqn{\hat{\lambda}}{} solves the moment-matching equations:
+\deqn{\sum_{i=1}^n w_i X_i = n \bar{X}_{target}}{}
+
+Equivalently, \eqn{\hat{\lambda}}{} minimises the convex objective:
+\deqn{Q(\lambda) = \sum_{i=1}^n \exp(X_i^\top \lambda) - n \lambda^\top \bar{X}_{target}}{}
+
+Weights are returned in two forms: raw (unnormalized, sum to n\_eff) and
+normalized (sum to 1). The normalized weights are used for estimation.
+
+\strong{NICE alignment:} The weight computation follows NICE DSU TSD 18 (Phillippo
+et al., 2016, 2020) guidance on MAIC for population-adjusted ITC.
+\end{Details}
+%
+\begin{Value}
+A list of class \code{"maic\_weights"} containing:
+\begin{description}
+
+\item[\code{weights}] Numeric vector of normalized weights (sum to 1), length n.
+\item[\code{weights\_raw}] Numeric vector of unnormalized weights.
+\item[\code{lambda}] Estimated Lagrange multiplier vector \eqn{\hat{\lambda}}{}.
+\item[\code{ess}] Effective sample size.
+\item[\code{ess\_pct}] ESS as percentage of original n.
+\item[\code{n\_original}] Original sample size.
+\item[\code{convergence}] Convergence code from \code{\LinkA{stats::optim()}{stats::optim()}} (0 = success).
+\item[\code{balance\_before}] SMD before weighting (named vector).
+\item[\code{balance\_after}] SMD after weighting (named vector).
+\item[\code{match\_vars}] Character vector of matched variables.
+\item[\code{target\_moments}] Target moments used for matching.
+\item[\code{ipd}] Original IPD data frame (stored for downstream functions).
+
+\end{description}
+
+\end{Value}
+%
+\begin{References}
+Signorovitch JE, Wu EQ, Yu AP, et al. (2010). Comparative effectiveness
+without head-to-head trials: a method for matching-adjusted indirect
+comparisons applied to psoriasis treatment with adalimumab or etanercept.
+\emph{PharmacoEconomics}, 28(10), 935-945.
+
+Phillippo DM, Ades AE, Dias S, et al. (2016). Methods for population-adjusted
+indirect comparisons in submissions to NICE. \emph{NICE Decision Support Unit TSD 18}.
+
+Phillippo DM, Ades AE, Dias S, et al. (2020). Population adjustment methods
+for indirect comparisons: A review of national institute for health and care
+excellence technology appraisals. \emph{International Journal of Technology
+Assessment in Health Care}, 36(5), 454-461.
+\end{References}
+%
+\begin{Examples}
+\begin{ExampleCode}
+
+# Load example NSCLC dataset
+data(nsclc_ipd)
+data(nsclc_agd)
+
+# Target moments from AgD comparator trial
+target <- c(
+  age     = nsclc_agd$mean_age,
+  ecog    = nsclc_agd$prop_ecog1,
+  smoker  = nsclc_agd$prop_smoker
+)
+
+# Compute MAIC weights
+w <- compute_weights(
+  ipd            = nsclc_ipd,
+  target_moments = target,
+  match_vars     = c("age", "ecog", "smoker")
+)
+print(w)
+summary(w)
+
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{dr\_maic}{Doubly Robust MAIC Estimation}{dr.Rul.maic}
+%
+\begin{Description}
+Estimates a population-adjusted treatment effect using the doubly robust
+(augmented) MAIC estimator. This combines inverse probability weighting
+(MAIC) with outcome regression (parametric g-computation / STC) into a
+single estimator that is consistent if \emph{either} the weight model \emph{or}
+the outcome model is correctly specified.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+dr_maic(
+  maic_weights,
+  outcome_var,
+  outcome_type = c("binary", "continuous", "tte"),
+  time_var = NULL,
+  comparator_estimate,
+  comparator_se = NULL,
+  effect_measure = NULL,
+  outcome_model_formula = NULL,
+  outcome_model_family = NULL,
+  additional_covariates = NULL,
+  alpha = 0.05
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{maic\_weights}] An object of class \code{"maic\_weights"} from \code{\LinkA{compute\_weights()}{compute.Rul.weights}}.
+
+\item[\code{outcome\_var}] Character string; name of the outcome column in the IPD.
+
+\item[\code{outcome\_type}] Character string; type of outcome:
+\code{"binary"} (default), \code{"continuous"}, or \code{"tte"} (time-to-event).
+
+\item[\code{time\_var}] Character string; for \code{outcome\_type = "tte"}, the name of
+the time variable in the IPD.
+
+\item[\code{comparator\_estimate}] Numeric; the outcome estimate from the comparator
+(AgD) study B. For binary outcomes, a proportion; for TTE, a median survival
+or log-HR depending on \code{effect\_measure}.
+
+\item[\code{comparator\_se}] Numeric; standard error of \code{comparator\_estimate}.
+Used for variance estimation of the ITC.
+
+\item[\code{effect\_measure}] Character string; scale for the treatment effect:
+\code{"RD"} (risk difference), \code{"RR"} (risk ratio), \code{"OR"} (odds ratio),
+\code{"HR"} (hazard ratio). Default is \code{"OR"} for binary, \code{"HR"} for TTE,
+\code{"MD"} (mean difference) for continuous.
+
+\item[\code{outcome\_model\_formula}] A formula for the outcome regression model.
+If \code{NULL} (default), uses all matched covariates as predictors.
+
+\item[\code{outcome\_model\_family}] GLM family for outcome model. Default \code{binomial()}
+for binary outcomes, \code{gaussian()} for continuous.
+
+\item[\code{additional\_covariates}] Character vector of additional prognostic
+covariates to include in the outcome model (beyond matched variables).
+These improve efficiency but are not required for the DR property.
+
+\item[\code{alpha}] Significance level for confidence intervals. Default 0.05.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Details}
+\strong{Statistical framework:}
+
+Let study A (index) provide IPD with outcome \eqn{Y_i}{} and covariates
+\eqn{X_i}{}, and study B (comparator) provide AgD with outcome summary
+statistic \eqn{\hat{\theta}_B}{}. MAIC weights \eqn{\omega_i}{} target the
+covariate distribution of population B.
+
+Three estimators are implemented:
+
+\strong{(1) Standard MAIC (IPW):}
+\deqn{\hat{\theta}_{MAIC} = \frac{\sum_i \omega_i Y_i}{\sum_i \omega_i}}{}
+
+\strong{(2) Standardised Treatment Comparison / g-computation (STC):}
+\deqn{\hat{\theta}_{STC} = \frac{\sum_i \omega_i \hat{m}(X_i)}{\sum_i \omega_i}}{}
+where \eqn{\hat{m}(X_i) = \hat{E}[Y \mid X_i]}{} from an outcome regression
+model fitted on the IPD.
+
+\strong{(3) Doubly Robust / Augmented estimator (DR-MAIC):}
+\deqn{\hat{\theta}_{DR} = \hat{\theta}_{STC} + \frac{\sum_i \omega_i (Y_i - \hat{m}(X_i))}{\sum_i \omega_i}}{}
+
+The DR estimator equals the MAIC estimator plus a bias-correction term
+based on outcome model residuals, weighted towards population B. It is
+consistent if either (i) the weights \eqn{\omega_i}{} correctly balance
+covariates (outcome model may be misspecified), or (ii) the outcome model
+\eqn{\hat{m}}{} is correctly specified (weights may be misspecified) —
+the double robustness property (Lunceford and Davidian, 2004; Tan, 2010;
+Remiro-Azócar, 2022).
+
+The indirect treatment comparison is then:
+\deqn{\hat{\Delta} = \hat{\theta}_{DR,A} - \hat{\theta}_B}{}
+
+For binary outcomes the comparison can be on the risk difference, log-risk
+ratio, or log-odds ratio scale. For time-to-event outcomes, the log-hazard
+ratio is estimated via a weighted Cox model (or Weibull regression).
+
+\strong{Alignment with guidelines:}
+\begin{itemize}
+
+\item{} NICE DSU TSD 18 (Phillippo et al., 2016; 2020)
+\item{} Cochrane Handbook Chapter 23 (Dias et al.)
+\item{} ISPOR Task Force on Indirect Treatment Comparisons
+\item{} Remiro-Azócar et al. (2022) \emph{Statistics in Medicine}
+
+\end{itemize}
+
+\end{Details}
+%
+\begin{Value}
+A list of class \code{"dr\_maic"} containing:
+\begin{description}
+
+\item[\code{theta\_maic}] MAIC (IPW) estimate in population B.
+\item[\code{theta\_stc}] STC (g-computation) estimate in population B.
+\item[\code{theta\_dr}] Doubly robust estimate in population B.
+\item[\code{theta\_comparator}] Comparator estimate (from AgD).
+\item[\code{itc\_maic}] Indirect treatment comparison (MAIC): A vs B effect.
+\item[\code{itc\_stc}] Indirect treatment comparison (STC): A vs B effect.
+\item[\code{itc\_dr}] Indirect treatment comparison (DR): A vs B effect.
+\item[\code{effect\_measure}] Effect measure used.
+\item[\code{outcome\_model}] Fitted outcome model object.
+\item[\code{residuals}] Outcome model residuals (Y\_i - m\_hat\_i).
+\item[\code{dr\_correction}] The augmentation term (STC correction).
+\item[\code{maic\_weights}] The \code{maic\_weights} object used.
+\item[\code{n}] Original sample size.
+\item[\code{ess}] Effective sample size.
+
+\end{description}
+
+\end{Value}
+%
+\begin{References}
+Remiro-Azócar A, Heath A, Baio G. (2022). Methods for population-adjusted
+indirect comparisons in health technology appraisal. \emph{Medical Decision Making},
+42(3), 386-401.
+
+Lunceford JK, Davidian M. (2004). Stratification and weighting via the
+propensity score in estimation of causal treatment effects. \emph{Statistics
+in Medicine}, 23(19), 2937-2960.
+
+Tan Z. (2010). Bounded, efficient and doubly robust estimation with inverse
+weighting. \emph{Biometrika}, 97(3), 661-682.
+
+Phillippo DM, Ades AE, Dias S, et al. (2016). \emph{NICE DSU Technical Support
+Document 18: Methods for population-adjusted indirect comparisons in
+submissions to NICE}.
+\end{References}
+%
+\begin{Examples}
+\begin{ExampleCode}
+
+data(nsclc_ipd)
+data(nsclc_agd)
+
+# Step 1: Compute weights
+w <- compute_weights(
+  ipd            = nsclc_ipd,
+  target_moments = c(age = nsclc_agd$mean_age,
+                     ecog   = nsclc_agd$prop_ecog1,
+                     smoker = nsclc_agd$prop_smoker),
+  match_vars     = c("age", "ecog", "smoker")
+)
+
+# Step 2: DR-MAIC for binary outcome
+res <- dr_maic(
+  maic_weights         = w,
+  outcome_var          = "response",
+  outcome_type         = "binary",
+  comparator_estimate  = nsclc_agd$response_rate,
+  comparator_se        = nsclc_agd$response_se,
+  effect_measure       = "OR"
+)
+print(res)
+summary(res)
+
+
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{maic\_diagnostics}{Covariate Balance Diagnostics for MAIC}{maic.Rul.diagnostics}
+%
+\begin{Description}
+Produces covariate balance diagnostics following NICE DSU TSD 18 and
+Cochrane guidance. Includes: standardised mean differences (SMD) before
+and after weighting, Love plot, weight distribution visualisations,
+and effective sample size reporting.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+maic_diagnostics(
+  maic_weights,
+  plot_type = "all",
+  threshold = 0.1,
+  title_suffix = NULL
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{maic\_weights}] An object of class \code{"maic\_weights"} from \code{\LinkA{compute\_weights()}{compute.Rul.weights}}.
+
+\item[\code{plot\_type}] Character vector specifying which plots to produce:
+\code{"love"} (Love plot of SMDs), \code{"weights"} (weight distribution),
+\code{"balance"} (balance table), \code{"all"} (default — produces all).
+
+\item[\code{threshold}] Numeric; SMD threshold line on Love plot. Default 0.1
+(standard threshold used by NICE and Austin and Stuart, 2015).
+
+\item[\code{title\_suffix}] Optional character string appended to plot titles.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Details}
+\strong{Standardised Mean Difference (SMD):}
+\deqn{SMD_j = \frac{\bar{X}_{j,weighted} - \mu_{j,target}}{s_j}}{}
+where \eqn{s_j}{} is the unweighted standard deviation of covariate j in the
+IPD (per NICE DSU TSD 18 recommendation). |SMD| < 0.1 indicates good balance.
+
+\strong{Effective Sample Size (ESS):}
+\deqn{ESS = \frac{(\sum_i w_i)^2}{\sum_i w_i^2}}{}
+ESS should be interpreted relative to the original n. ESS < 30\% of n
+is a warning threshold per NICE guidance.
+\end{Details}
+%
+\begin{Value}
+A list of class \code{"maic\_diagnostics"} containing:
+\begin{description}
+
+\item[\code{balance\_table}] Data frame with SMD before/after weighting.
+\item[\code{ess}] Effective sample size.
+\item[\code{ess\_pct}] ESS as \% of original n.
+\item[\code{n\_balanced}] Number of variables with |SMD| < threshold after weighting.
+\item[\code{love\_plot}] ggplot2 Love plot object.
+\item[\code{weight\_plot}] ggplot2 weight distribution plot.
+\item[\code{all\_balanced}] Logical; TRUE if all |SMD| < threshold after weighting.
+
+\end{description}
+
+\end{Value}
+%
+\begin{References}
+Austin PC, Stuart EA. (2015). Moving towards best practice when using
+inverse probability of treatment weighting (IPTW) using the propensity score
+to estimate causal treatment effects in observational studies.
+\emph{Statistics in Medicine}, 34(28), 3661-3679.
+
+Phillippo DM, Ades AE, Dias S, et al. (2016). \emph{NICE DSU TSD 18}.
+\end{References}
+%
+\begin{Examples}
+\begin{ExampleCode}
+
+data(nsclc_ipd)
+data(nsclc_agd)
+
+w <- compute_weights(
+  ipd            = nsclc_ipd,
+  target_moments = c(age = nsclc_agd$mean_age,
+                     ecog = nsclc_agd$prop_ecog1,
+                     smoker = nsclc_agd$prop_smoker),
+  match_vars     = c("age", "ecog", "smoker")
+)
+
+diag <- maic_diagnostics(w)
+print(diag)
+diag$love_plot
+diag$weight_plot
+
+
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{nice\_report}{Generate NICE/HTA Submission-Ready Report}{nice.Rul.report}
+%
+\begin{Description}
+Produces a structured, submission-ready report of the DR-MAIC analysis
+aligned with NICE DSU TSD 18, Cochrane Handbook Chapter 23, and ISPOR
+best practice guidance for population-adjusted indirect treatment comparisons.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+nice_report(
+  dr_maic_result,
+  bootstrap_result = NULL,
+  sensitivity_result = NULL,
+  study_a_name = "Study A",
+  study_b_name = "Study B",
+  indication = "",
+  treatment_a = "Treatment A",
+  treatment_b = "Treatment B",
+  submission_date = format(Sys.Date(), "%d %B %Y"),
+  output_format = "console"
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{dr\_maic\_result}] An object of class \code{"dr\_maic"}.
+
+\item[\code{bootstrap\_result}] Optional object of class \code{"maic\_bootstrap"} from \code{\LinkA{bootstrap\_ci()}{bootstrap.Rul.ci}}.
+
+\item[\code{sensitivity\_result}] Optional object of class \code{"maic\_sensitivity"} from \code{\LinkA{sensitivity\_analysis()}{sensitivity.Rul.analysis}}.
+
+\item[\code{study\_a\_name}] Character; name of the index trial (Study A). Default \code{"Study A"}.
+
+\item[\code{study\_b\_name}] Character; name of the comparator trial (Study B). Default \code{"Study B"}.
+
+\item[\code{indication}] Character; disease indication. Default \code{""}.
+
+\item[\code{treatment\_a}] Character; treatment in index trial.
+
+\item[\code{treatment\_b}] Character; treatment in comparator trial.
+
+\item[\code{submission\_date}] Character; date of submission. Default: today's date.
+
+\item[\code{output\_format}] Character; \code{"console"} (default) or \code{"list"}.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Details}
+The report includes the following sections:
+\begin{enumerate}
+
+\item{} \strong{Study and population characteristics} - IPD summary and AgD target moments
+\item{} \strong{Weight estimation} - ESS, convergence, moment-matching results
+\item{} \strong{Covariate balance} - SMD table (NICE TSD 18 format)
+\item{} \strong{Treatment effect estimates} - MAIC, STC, and DR-MAIC ITCs
+\item{} \strong{Uncertainty} - Bootstrap CIs (if provided)
+\item{} \strong{Sensitivity analysis} - E-values and trimming (if provided)
+\item{} \strong{Assumptions and limitations} - per NICE and Cochrane guidance
+\item{} \strong{Methods description} - citable methods paragraph
+
+\end{enumerate}
+
+\end{Details}
+%
+\begin{Value}
+A list of class \code{"nice\_report"} (invisibly) containing all
+formatted sections. Also prints to console.
+\end{Value}
+%
+\begin{References}
+Phillippo DM, Ades AE, Dias S, et al. (2016). \emph{NICE DSU TSD 18}.
+
+Dias S, Sutton AJ, Ades AE, Welton NJ. (2013). A generalised linear
+modelling framework for pairwise and network meta-analysis of randomised
+controlled trials. \emph{Statistics in Medicine}, 32(13), 2312-2330.
+
+Higgins JPT, et al. (2023). \emph{Cochrane Handbook for Systematic Reviews of
+Interventions}, Version 6.4. Chapter 23.
+
+ISPOR Task Force. (2014). Indirect treatment comparison/network meta-analysis
+study questionnaire to assess relevance and credibility. \emph{Value in Health}.
+\end{References}
+%
+\begin{Examples}
+\begin{ExampleCode}
+
+data(nsclc_ipd); data(nsclc_agd)
+w   <- compute_weights(nsclc_ipd,
+         c(age = nsclc_agd$mean_age, ecog = nsclc_agd$prop_ecog1,
+           smoker = nsclc_agd$prop_smoker), c("age","ecog","smoker"))
+res <- dr_maic(w, "response", "binary",
+               comparator_estimate = nsclc_agd$response_rate,
+               comparator_se       = nsclc_agd$response_se)
+nice_report(res,
+            study_a_name  = "KEYNOTE-024",
+            study_b_name  = "IMpower150",
+            indication    = "Advanced NSCLC",
+            treatment_a   = "Pembrolizumab",
+            treatment_b   = "Atezolizumab + Bevacizumab + Chemo")
+
+
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{nsclc\_agd}{Simulated NSCLC Aggregate Data (Study B — Comparator)}{nsclc.Rul.agd}
+\keyword{datasets}{nsclc\_agd}
+%
+\begin{Description}
+Simulated aggregate data (AgD) representing published summary statistics
+from a hypothetical comparator trial in advanced NSCLC.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+nsclc_agd
+\end{verbatim}
+\end{Usage}
+%
+\begin{Format}
+A list with the following elements:
+\begin{description}
+
+\item[mean\_age] Mean age of trial population.
+\item[prop\_ecog1] Proportion with ECOG 1/2.
+\item[prop\_smoker] Proportion with smoking history.
+\item[prop\_pdl1\_high] Proportion with PD-L1 >=50\%.
+\item[prop\_prior\_lines] Proportion with >= 1 prior line.
+\item[response\_rate] Observed response rate (proportion).
+\item[response\_se] Standard error of response rate.
+\item[n\_agd] Sample size of comparator trial.
+\item[os\_median] Median OS in months.
+\item[os\_hr\_ref] Log-HR (vs common reference arm, if available).
+
+\end{description}
+
+\end{Format}
+%
+\begin{Source}
+Simulated data. Not based on any real trial. For illustration only.
+\end{Source}
+%
+\begin{Examples}
+\begin{ExampleCode}
+data(nsclc_agd)
+str(nsclc_agd)
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{nsclc\_ipd}{Simulated NSCLC Individual Patient Data (Study A)}{nsclc.Rul.ipd}
+\keyword{datasets}{nsclc\_ipd}
+%
+\begin{Description}
+A simulated individual patient dataset (IPD) representing a hypothetical
+single-arm trial of an immunotherapy agent in advanced non-small cell lung
+cancer (NSCLC). Created for demonstration of the drMAIC package.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+nsclc_ipd
+\end{verbatim}
+\end{Usage}
+%
+\begin{Format}
+A data frame with 200 rows and 8 variables:
+\begin{description}
+
+\item[patient\_id] Patient identifier.
+\item[age] Age in years (continuous).
+\item[ecog] ECOG performance status (binary: 0 = ECOG 0, 1 = ECOG 1/2).
+\item[smoker] Smoking history (binary: 1 = ever-smoker, 0 = never-smoker).
+\item[pdl1\_high] PD-L1 expression >=50\% (binary: 1 = high, 0 = low/negative).
+\item[prior\_lines] Number of prior lines of therapy (0 or 1).
+\item[response] Objective response (binary: 1 = responder, 0 = non-responder).
+\item[os\_time] Overall survival time in months (censored).
+\item[os\_event] Overall survival event indicator (1 = death, 0 = censored).
+
+\end{description}
+
+\end{Format}
+%
+\begin{Source}
+Simulated data. Not based on any real trial. For illustration only.
+\end{Source}
+%
+\begin{Examples}
+\begin{ExampleCode}
+data(nsclc_ipd)
+head(nsclc_ipd)
+summary(nsclc_ipd)
+\end{ExampleCode}
+\end{Examples}
+\HeaderA{sensitivity\_analysis}{Sensitivity Analysis for DR-MAIC}{sensitivity.Rul.analysis}
+%
+\begin{Description}
+Conducts pre-specified sensitivity analyses for the DR-MAIC indirect
+treatment comparison, including: (1) E-value analysis for unmeasured
+confounding; (2) weight trimming sensitivity; (3) variable exclusion
+(leave-one-out) analysis; and (4) outcome model specification sensitivity.
+\end{Description}
+%
+\begin{Usage}
+\begin{verbatim}
+sensitivity_analysis(
+  dr_maic_result,
+  trim_percentiles = c(0.9, 0.95, 0.99),
+  lovo = TRUE,
+  outcome_model_specs = NULL,
+  alpha = 0.05
+)
+\end{verbatim}
+\end{Usage}
+%
+\begin{Arguments}
+\begin{ldescription}
+\item[\code{dr\_maic\_result}] An object of class \code{"dr\_maic"} from \code{\LinkA{dr\_maic()}{dr.Rul.maic}}.
+
+\item[\code{trim\_percentiles}] Numeric vector of weight trimming percentiles (0-1).
+Default \code{c(0.90, 0.95, 0.99)}.
+
+\item[\code{lovo}] Logical; run leave-one-variable-out analysis. Default \code{TRUE}.
+
+\item[\code{outcome\_model\_specs}] Optional list of alternative outcome model
+formulas for specification sensitivity.
+
+\item[\code{alpha}] Significance level. Default 0.05.
+\end{ldescription}
+\end{Arguments}
+%
+\begin{Details}
+\strong{E-value analysis:}
+The E-value quantifies the minimum strength of unmeasured confounding
+required to explain away the observed treatment effect (VanderWeele \&
+Ding, 2017). For an observed risk ratio RR:
+\deqn{E\text{-value} = RR + \sqrt{RR(RR - 1)}}{}
+For OR, the converted RR = \eqn{OR^{0.5}}{} is used (when outcome is not rare).
+A large E-value indicates the result is robust to unmeasured confounding.
+
+\strong{Weight trimming sensitivity:}
+Extreme weights are trimmed at specified percentiles, and the effect
+estimate is recomputed. This assesses the influence of patients with
+extreme weights on the ITC.
+
+\strong{Leave-one-variable-out (LOVO):}
+Each matched variable is excluded in turn, and the full DR-MAIC analysis
+is re-run. This assesses which variables most influence the estimate.
+
+\strong{Assumptions tested (per NICE DSU TSD 18 and Cochrane guidance):}
+\begin{itemize}
+
+\item{} Transportability: the matched population is exchangeable with target B
+\item{} No unmeasured effect modifiers: E-value addresses this
+\item{} Positivity: overlap between IPD and target assessed via weight distribution
+\item{} SUTVA: assumed throughout
+
+\end{itemize}
+
+\end{Details}
+%
+\begin{Value}
+A list of class \code{"maic\_sensitivity"} containing:
+\begin{description}
+
+\item[\code{evalue}] E-value for the main DR-MAIC estimate.
+\item[\code{evalue\_ci}] E-value for the confidence interval boundary.
+\item[\code{trim\_results}] Data frame of trimming sensitivity results.
+\item[\code{lovo\_results}] Data frame of leave-one-variable-out results.
+\item[\code{evalue\_plot}] ggplot2 E-value plot.
+\item[\code{trim\_plot}] ggplot2 trimming sensitivity plot.
+\item[\code{lovo\_plot}] ggplot2 LOVO plot.
+
+\end{description}
+
+\end{Value}
+%
+\begin{References}
+VanderWeele TJ, Ding P. (2017). Sensitivity analysis in observational
+research: introducing the E-value. \emph{Annals of Internal Medicine},
+167(4), 268-274.
+
+Phillippo DM, et al. (2016). \emph{NICE DSU TSD 18}.
+
+Cochrane Handbook, Chapter 23: Including variants on randomized trials.
+\end{References}
+%
+\begin{Examples}
+\begin{ExampleCode}
+
+data(nsclc_ipd)
+data(nsclc_agd)
+
+w   <- compute_weights(nsclc_ipd,
+         c(age = nsclc_agd$mean_age, ecog = nsclc_agd$prop_ecog1,
+           smoker = nsclc_agd$prop_smoker),
+         c("age","ecog","smoker"))
+res <- dr_maic(w, "response", "binary",
+               comparator_estimate = nsclc_agd$response_rate,
+               comparator_se       = nsclc_agd$response_se)
+sa  <- sensitivity_analysis(res)
+sa$evalue
+sa$trim_plot
+
+
+\end{ExampleCode}
+\end{Examples}
+\printindex{}
+\end{document}

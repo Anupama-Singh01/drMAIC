@@ -6,6 +6,7 @@
 [![R-CMD-check](https://github.com/heor/drMAIC/workflows/R-CMD-check/badge.svg)](https://github.com/heor/drMAIC/actions)
 [![CRAN status](https://www.r-pkg.org/badges/version/drMAIC)](https://CRAN.R-project.org/package=drMAIC)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![R-CMD-check](https://github.com/Anupama-Singh01/drMAIC/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Anupama-Singh01/drMAIC/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Overview

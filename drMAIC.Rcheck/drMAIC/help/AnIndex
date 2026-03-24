@@ -1,0 +1,11 @@
+drMAIC-package	drMAIC-package
+bootstrap_ci	bootstrap_ci
+check_assumptions	check_assumptions
+compute_weights	compute_weights
+drMAIC	drMAIC-package
+dr_maic	dr_maic
+maic_diagnostics	maic_diagnostics
+nice_report	nice_report
+nsclc_agd	nsclc_agd
+nsclc_ipd	nsclc_ipd
+sensitivity_analysis	sensitivity_analysis

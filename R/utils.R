@@ -27,21 +27,29 @@
 #' - **NICE DSU TSD 18**: Weight estimation, ESS, balance assessment
 #' - **Cochrane Handbook Chapter 23**: Transitivity, consistency assumptions
 #' - **ISPOR Task Force**: Sensitivity analysis, uncertainty reporting
-#' - **Remiro-Azócar et al. (2022)**: DR estimation framework
+#' - **Remiro-Azocar et al. (2022)**: DR estimation framework
 #'
 #' @references
 #' Phillippo DM, Ades AE, Dias S, et al. (2016).
 #' *NICE DSU Technical Support Document 18*.
 #'
-#' Remiro-Azócar A, Heath A, Baio G. (2022).
+#' Remiro-Azocar A, Heath A, Baio G. (2022).
 #' Methods for population-adjusted indirect comparisons in HTA.
-#' *Medical Decision Making*, 42(3), 386-401.
+#' *Statistics in Medicine*, 41(28), 5558-5569.
 #'
 #' Signorovitch JE, Wu EQ, Yu AP, et al. (2010).
 #' Comparative effectiveness without head-to-head trials.
 #' *PharmacoEconomics*, 28(10), 935-945.
 #'
 #' @keywords internal
+#' @importFrom stats as.formula binomial coef complete.cases formula
+#'   gaussian glm median optim predict qnorm quantile reorder sd
+#' @importFrom boot boot boot.ci
+#' @importFrom ggplot2 aes annotate element_blank element_text
+#'   geom_histogram geom_hline geom_line geom_point geom_segment
+#'   geom_vline ggplot labs scale_colour_gradient scale_colour_manual
+#'   scale_shape_manual scale_x_continuous theme theme_bw
+#' @importFrom survival coxph Surv
 "_PACKAGE"
 
 #' Check Assumptions for DR-MAIC
@@ -75,7 +83,7 @@ check_assumptions <- function(maic_weights,
     status     = ifelse(ess_ok, "PASS", "FAIL"),
     detail     = sprintf("ESS = %.1f (%.1f%%), threshold = %.0f%%",
                          maic_weights$ess, maic_weights$ess_pct, ess_threshold),
-    guidance   = "NICE TSD 18 §3.2"
+    guidance   = "NICE TSD 18 Section 3.2"
   )
 
   ## A2: Covariate balance
@@ -86,7 +94,7 @@ check_assumptions <- function(maic_weights,
     status     = ifelse(smd_ok, "PASS", "FAIL"),
     detail     = sprintf("Worst |SMD| = %.4f for '%s', threshold = %.2f",
                          max(abs(maic_weights$balance_after)), worst, smd_threshold),
-    guidance   = "NICE TSD 18 §3.4 | Austin & Stuart (2015)"
+    guidance   = "NICE TSD 18 Section 3.4 | Austin and Stuart (2015)"
   )
 
   ## A3: Weight convergence
@@ -95,7 +103,7 @@ check_assumptions <- function(maic_weights,
     assumption = "A3. Weight optimisation converged",
     status     = ifelse(conv_ok, "PASS", "WARN"),
     detail     = sprintf("Convergence code: %d", maic_weights$convergence),
-    guidance   = "NICE TSD 18 §3.1"
+    guidance   = "NICE TSD 18 Section 3.1"
   )
 
   ## A4: Outcome model (if dr_maic provided)
@@ -108,7 +116,7 @@ check_assumptions <- function(maic_weights,
       status     = ifelse(mod_ok, "PASS", "WARN"),
       detail     = sprintf("DR correction = %.5f (%.1f%% of estimate)",
                            corr, 100 * corr_p),
-      guidance   = "Remiro-Azócar et al. (2022)"
+      guidance   = "Remiro-Azocar et al. (2022)"
     )
   }
 

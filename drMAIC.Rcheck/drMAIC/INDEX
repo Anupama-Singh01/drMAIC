@@ -1,0 +1,11 @@
+bootstrap_ci            Bootstrap Confidence Intervals for DR-MAIC
+check_assumptions       Check Assumptions for DR-MAIC
+compute_weights         Compute MAIC Weights via Entropy Balancing
+dr_maic                 Doubly Robust MAIC Estimation
+maic_diagnostics        Covariate Balance Diagnostics for MAIC
+nice_report             Generate NICE/HTA Submission-Ready Report
+nsclc_agd               Simulated NSCLC Aggregate Data (Study B —
+                        Comparator)
+nsclc_ipd               Simulated NSCLC Individual Patient Data (Study
+                        A)
+sensitivity_analysis    Sensitivity Analysis for DR-MAIC

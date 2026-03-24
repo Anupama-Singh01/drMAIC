@@ -32,8 +32,8 @@
 #' consistent if either (i) the weights \eqn{\omega_i} correctly balance
 #' covariates (outcome model may be misspecified), or (ii) the outcome model
 #' \eqn{\hat{m}} is correctly specified (weights may be misspecified) —
-#' the double robustness property (Lunceford & Davidian, 2004; Tan, 2010;
-#' Remiro-Azócar, 2022).
+#' the double robustness property (Lunceford and Davidian, 2004; Tan, 2010;
+#' Remiro-Azocar, 2022).
 #'
 #' The indirect treatment comparison is then:
 #' \deqn{\hat{\Delta} = \hat{\theta}_{DR,A} - \hat{\theta}_B}

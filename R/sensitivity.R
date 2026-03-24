@@ -11,7 +11,7 @@
 #' required to explain away the observed treatment effect (VanderWeele &
 #' Ding, 2017). For an observed risk ratio RR:
 #' \deqn{E\text{-value} = RR + \sqrt{RR(RR - 1)}}
-#' For OR, the converted RR = OR^{0.5} is used (when outcome is not rare).
+#' For OR, the converted RR = \eqn{OR^{0.5}} is used (when outcome is not rare).
 #' A large E-value indicates the result is robust to unmeasured confounding.
 #'
 #' **Weight trimming sensitivity:**
@@ -30,7 +30,7 @@
 #' - SUTVA: assumed throughout
 #'
 #' @param dr_maic_result An object of class `"dr_maic"` from [dr_maic()].
-#' @param trim_percentiles Numeric vector of weight trimming percentiles (0–1).
+#' @param trim_percentiles Numeric vector of weight trimming percentiles (0-1).
 #'   Default `c(0.90, 0.95, 0.99)`.
 #' @param lovo Logical; run leave-one-variable-out analysis. Default `TRUE`.
 #' @param outcome_model_specs Optional list of alternative outcome model
@@ -180,7 +180,7 @@ print.maic_sensitivity <- function(x, ...) {
     },
     HR = exp(effect),
     RD = {
-      # Approximate: RR ≈ 1 + RD/p0 (not directly computable without p0)
+      # Approximate: RR ~= 1 + RD/p0 (not directly computable without p0)
       # Fall back to |RD|-based heuristic
       1 + abs(effect)
     },
@@ -318,7 +318,7 @@ print.maic_sensitivity <- function(x, ...) {
     ggplot2::labs(
       title    = "Leave-One-Variable-Out (LOVO) Sensitivity Analysis",
       subtitle = "ITC (DR-MAIC) when each matched variable is excluded in turn",
-      x        = "ITC (DR-MAIC) — excluded variable shown on y-axis",
+      x        = "ITC (DR-MAIC) - excluded variable shown on y-axis",
       y        = "Excluded Variable",
       colour   = "ESS",
       caption  = "Dashed line: full model DR-MAIC estimate"

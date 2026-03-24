@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="drMAIC Package Authors" />
+
+<meta name="date" content="2026-03-24" />
+
+<title>Doubly Robust MAIC for HTA: A Complete Worked Example in Advanced NSCLC</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Doubly Robust MAIC for HTA: A Complete
+Worked Example in Advanced NSCLC</h1>
+<h4 class="author">drMAIC Package Authors</h4>
+<h4 class="date">2026-03-24</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#introduction" id="toc-introduction"><span class="toc-section-number">1</span> Introduction</a>
+<ul>
+<li><a href="#background" id="toc-background"><span class="toc-section-number">1.1</span> Background</a></li>
+<li><a href="#package-scope" id="toc-package-scope"><span class="toc-section-number">1.2</span> Package scope</a></li>
+</ul></li>
+<li><a href="#statistical-background" id="toc-statistical-background"><span class="toc-section-number">2</span> Statistical Background</a>
+<ul>
+<li><a href="#standard-maic" id="toc-standard-maic"><span class="toc-section-number">2.1</span> Standard MAIC</a></li>
+<li><a href="#doubly-robust-estimator" id="toc-doubly-robust-estimator"><span class="toc-section-number">2.2</span> Doubly Robust Estimator</a></li>
+</ul></li>
+<li><a href="#worked-example-advanced-nsclc" id="toc-worked-example-advanced-nsclc"><span class="toc-section-number">3</span> Worked Example: Advanced NSCLC</a>
+<ul>
+<li><a href="#data" id="toc-data"><span class="toc-section-number">3.1</span> Data</a></li>
+<li><a href="#step-1-compute-maic-weights" id="toc-step-1-compute-maic-weights"><span class="toc-section-number">3.2</span> Step 1: Compute MAIC
+Weights</a></li>
+<li><a href="#step-2-covariate-balance-diagnostics" id="toc-step-2-covariate-balance-diagnostics"><span class="toc-section-number">3.3</span> Step 2: Covariate Balance
+Diagnostics</a></li>
+<li><a href="#step-3-check-assumptions" id="toc-step-3-check-assumptions"><span class="toc-section-number">3.4</span> Step 3: Check Assumptions</a></li>
+<li><a href="#step-4-dr-maic-estimation" id="toc-step-4-dr-maic-estimation"><span class="toc-section-number">3.5</span> Step 4: DR-MAIC Estimation</a>
+<ul>
+<li><a href="#interpreting-the-three-estimators" id="toc-interpreting-the-three-estimators"><span class="toc-section-number">3.5.1</span> Interpreting the three
+estimators</a></li>
+</ul></li>
+<li><a href="#step-5-bootstrap-confidence-intervals" id="toc-step-5-bootstrap-confidence-intervals"><span class="toc-section-number">3.6</span> Step 5: Bootstrap Confidence
+Intervals</a></li>
+<li><a href="#step-6-sensitivity-analysis" id="toc-step-6-sensitivity-analysis"><span class="toc-section-number">3.7</span> Step 6: Sensitivity
+Analysis</a></li>
+<li><a href="#step-7-nice-report" id="toc-step-7-nice-report"><span class="toc-section-number">3.8</span> Step 7: NICE Report</a></li>
+</ul></li>
+<li><a href="#advanced-usage" id="toc-advanced-usage"><span class="toc-section-number">4</span> Advanced Usage</a>
+<ul>
+<li><a href="#adding-second-moment-matching-mean-sd" id="toc-adding-second-moment-matching-mean-sd"><span class="toc-section-number">4.1</span> Adding second-moment matching
+(mean + SD)</a></li>
+<li><a href="#additional-prognostic-covariates-in-outcome-model" id="toc-additional-prognostic-covariates-in-outcome-model"><span class="toc-section-number">4.2</span> Additional prognostic covariates
+in outcome model</a></li>
+<li><a href="#time-to-event-outcomes" id="toc-time-to-event-outcomes"><span class="toc-section-number">4.3</span> Time-to-event outcomes</a></li>
+</ul></li>
+<li><a href="#reporting-checklist" id="toc-reporting-checklist"><span class="toc-section-number">5</span> Reporting Checklist</a></li>
+<li><a href="#references" id="toc-references"><span class="toc-section-number">6</span> References</a></li>
+</ul>
+</div>
+
+<div id="introduction" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> Introduction</h1>
+<div id="background" class="section level2" number="1.1">
+<h2><span class="header-section-number">1.1</span> Background</h2>
+<p>In health technology appraisal (HTA), regulators and payers
+frequently require indirect treatment comparisons (ITC) when no
+head-to-head randomised controlled trial (RCT) exists between treatments
+of interest. A common scenario — particularly in oncology — is the
+<strong>unanchored indirect comparison</strong>: two single-arm trials,
+each testing a different treatment, with no common comparator arm.</p>
+<p>Matching-Adjusted Indirect Comparison (MAIC) <span class="citation">[@signorovitch2010]</span> addresses this by
+reweighting the individual patient data (IPD) from one trial to match
+the aggregate baseline characteristics of the comparator. However,
+standard MAIC depends entirely on the weighting model being correctly
+specified.</p>
+<p>The <strong>Doubly Robust MAIC (DR-MAIC)</strong> implemented in this
+package combines: 1. <strong>Inverse probability weighting</strong>
+(standard MAIC) 2. <strong>Outcome regression</strong> (Standardised
+Treatment Comparison, STC / g-computation)</p>
+<p>…into a single estimator that is consistent if
+<strong>either</strong> component is correctly specified <span class="citation">[@remiroazocar2022; @lunceford2004;
+@tan2010]</span>.</p>
+</div>
+<div id="package-scope" class="section level2" number="1.2">
+<h2><span class="header-section-number">1.2</span> Package scope</h2>
+<p>The <code>drMAIC</code> package is aligned with:</p>
+<ul>
+<li><strong>NICE DSU Technical Support Document 18</strong> <span class="citation">[@phillippo2016]</span></li>
+<li><strong>Cochrane Handbook Chapter 23</strong> (Dias et al.)</li>
+<li><strong>ISPOR Task Force</strong> guidance on indirect
+comparisons</li>
+<li><strong>Remiro-Azócar et al. (2022)</strong> DR estimation
+framework</li>
+</ul>
+<hr />
+</div>
+</div>
+<div id="statistical-background" class="section level1" number="2">
+<h1><span class="header-section-number">2</span> Statistical
+Background</h1>
+<div id="standard-maic" class="section level2" number="2.1">
+<h2><span class="header-section-number">2.1</span> Standard MAIC</h2>
+<p>Given IPD from study A with covariates <span class="math inline">\(X_i\)</span> and outcomes <span class="math inline">\(Y_i\)</span>, and target aggregate statistics
+<span class="math inline">\(\bar{X}_B\)</span> from study B, MAIC
+weights are:</p>
+<p><span class="math display">\[w_i = \exp(X_i^\top
+\hat\lambda)\]</span></p>
+<p>where <span class="math inline">\(\hat\lambda\)</span> solves: <span class="math display">\[\sum_{i=1}^n w_i X_i = n \bar{X}_B \quad
+(\text{moment-matching conditions})\]</span></p>
+<p>The <strong>Effective Sample Size (ESS)</strong> quantifies
+information loss from reweighting: <span class="math display">\[ESS =
+\frac{(\sum_i w_i)^2}{\sum_i w_i^2}\]</span></p>
+<p>Low ESS (&lt; 30% of <span class="math inline">\(n\)</span>)
+indicates limited population overlap and is a key validity concern per
+NICE TSD 18.</p>
+</div>
+<div id="doubly-robust-estimator" class="section level2" number="2.2">
+<h2><span class="header-section-number">2.2</span> Doubly Robust
+Estimator</h2>
+<p>The DR-MAIC estimator:</p>
+<p><span class="math display">\[\hat\theta_{DR} = \underbrace{\sum_i
+\omega_i \hat m(X_i)}_{\text{STC (g-computation)}} + \underbrace{\sum_i
+\omega_i \left(Y_i - \hat m(X_i)\right)}_{\text{IPW bias
+correction}}\]</span></p>
+<p>where <span class="math inline">\(\omega_i = w_i / \sum w_i\)</span>
+are normalized weights and <span class="math inline">\(\hat
+m(X_i)\)</span> is the predicted outcome from an outcome regression
+model.</p>
+<p><strong>Double robustness:</strong> The estimator is consistent if
+either: - The weights correctly balance <span class="math inline">\(X\)</span> between populations (even if <span class="math inline">\(\hat m\)</span> is wrong), <strong>or</strong> -
+The outcome model <span class="math inline">\(\hat m\)</span> is
+correctly specified (even if weights are imperfect)</p>
+<hr />
+</div>
+</div>
+<div id="worked-example-advanced-nsclc" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> Worked Example:
+Advanced NSCLC</h1>
+<div id="data" class="section level2" number="3.1">
+<h2><span class="header-section-number">3.1</span> Data</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(drMAIC)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">data</span>(nsclc_ipd)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">data</span>(nsclc_agd)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co"># IPD from Study A (index trial — immunotherapy)</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Study A: IPD Summary ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; === Study A: IPD Summary ===</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;n = %d patients</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="fu">nrow</span>(nsclc_ipd)))</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; n = 200 patients</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Response rate: %.1f%%</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(nsclc_ipd<span class="sc">$</span>response)))</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; Response rate: 38.0%</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Mean age: %.1f years</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="fu">mean</span>(nsclc_ipd<span class="sc">$</span>age)))</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt; Mean age: 62.2 years</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%% ECOG 1/2: %.1f%%</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(nsclc_ipd<span class="sc">$</span>ecog)))</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt; % ECOG 1/2: 44.0%</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%% Ever-smoker: %.1f%%</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(nsclc_ipd<span class="sc">$</span>smoker)))</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt; % Ever-smoker: 74.0%</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co"># AgD from Study B (comparator trial)</span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">=== Study B: AgD ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="co">#&gt; === Study B: AgD ===</span></span>
+<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;n = %d patients</span><span class="sc">\n</span><span class="st">&quot;</span>, nsclc_agd<span class="sc">$</span>n_agd))</span>
+<span id="cb1-25"><a href="#cb1-25" tabindex="-1"></a><span class="co">#&gt; n = 185 patients</span></span>
+<span id="cb1-26"><a href="#cb1-26" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Response rate: %.1f%%</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> nsclc_agd<span class="sc">$</span>response_rate))</span>
+<span id="cb1-27"><a href="#cb1-27" tabindex="-1"></a><span class="co">#&gt; Response rate: 34.0%</span></span>
+<span id="cb1-28"><a href="#cb1-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Mean age: %.1f years</span><span class="sc">\n</span><span class="st">&quot;</span>, nsclc_agd<span class="sc">$</span>mean_age))</span>
+<span id="cb1-29"><a href="#cb1-29" tabindex="-1"></a><span class="co">#&gt; Mean age: 66.8 years</span></span>
+<span id="cb1-30"><a href="#cb1-30" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%% ECOG 1/2: %.1f%%</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> nsclc_agd<span class="sc">$</span>prop_ecog1))</span>
+<span id="cb1-31"><a href="#cb1-31" tabindex="-1"></a><span class="co">#&gt; % ECOG 1/2: 55.0%</span></span>
+<span id="cb1-32"><a href="#cb1-32" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%% Ever-smoker: %.1f%%</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> nsclc_agd<span class="sc">$</span>prop_smoker))</span>
+<span id="cb1-33"><a href="#cb1-33" tabindex="-1"></a><span class="co">#&gt; % Ever-smoker: 80.0%</span></span></code></pre></div>
+<p>Notice that Study B has an older, sicker population — this
+<strong>population imbalance</strong> is exactly what MAIC corrects
+for.</p>
+</div>
+<div id="step-1-compute-maic-weights" class="section level2" number="3.2">
+<h2><span class="header-section-number">3.2</span> Step 1: Compute MAIC
+Weights</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Define target moments from Study B</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>target_moments <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">age    =</span> nsclc_agd<span class="sc">$</span>mean_age,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">ecog   =</span> nsclc_agd<span class="sc">$</span>prop_ecog1,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">smoker =</span> nsclc_agd<span class="sc">$</span>prop_smoker</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co"># Compute entropy-balancing weights</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">compute_weights</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>  <span class="at">ipd            =</span> nsclc_ipd,</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  <span class="at">target_moments =</span> target_moments,</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  <span class="at">match_vars     =</span> <span class="fu">c</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;ecog&quot;</span>, <span class="st">&quot;smoker&quot;</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="at">verbose        =</span> <span class="cn">TRUE</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>)</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; [drMAIC] Weight computation complete</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;   n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0</span></span></code></pre></div>
+</div>
+<div id="step-2-covariate-balance-diagnostics" class="section level2" number="3.3">
+<h2><span class="header-section-number">3.3</span> Step 2: Covariate
+Balance Diagnostics</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>diag <span class="ot">&lt;-</span> <span class="fu">maic_diagnostics</span>(w, <span class="at">plot_type =</span> <span class="st">&quot;all&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; === Covariate Balance Diagnostics ===</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;   n_original     : 200</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   ESS            : 149.4 (74.7% of n)</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;   SMD threshold  : 0.10</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   Vars balanced  : 3 / 3</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;   Balance table (|SMD|):</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  Variable Abs_SMD_before Abs_SMD_after Balanced</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;       age         0.4961             0     TRUE</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;      ecog         0.2210             0     TRUE</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;    smoker         0.1364             0     TRUE</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;   Weight statistics:</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;     Min      : 0.1040</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;     Median   : 0.7301</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;     Max      : 2.8846</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;     CV       : 58.36%</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;     &gt;5x mean : 0 patients (0.0%)</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>diag<span class="sc">$</span>love_plot</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Love Plot — covariate balance" src="data:image/png;base64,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" alt="Love Plot — covariate balance" />
+<div class="figcaption">Love Plot — covariate balance</div>
+</div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>diag<span class="sc">$</span>weight_plot</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Weight distribution" src="data:image/png;base64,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" alt="Weight distribution" />
+<div class="figcaption">Weight distribution</div>
+</div>
+<p>The Love plot shows that all covariates achieve |SMD| &lt; 0.10 after
+weighting (the NICE TSD 18 recommended threshold), confirming successful
+covariate balance.</p>
+</div>
+<div id="step-3-check-assumptions" class="section level2" number="3.4">
+<h2><span class="header-section-number">3.4</span> Step 3: Check
+Assumptions</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">check_assumptions</span>(w, <span class="at">ess_threshold =</span> <span class="dv">30</span>, <span class="at">smd_threshold =</span> <span class="fl">0.10</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; === DR-MAIC Assumption Checklist ===</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; (NICE DSU TSD 18 | Cochrane Handbook Ch.23 | ISPOR)</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   [PASS]  A1. Adequate ESS (positivity / overlap)</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;          Detail   : ESS = 149.4 (74.7%), threshold = 30%</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;          Reference: NICE TSD 18 Section 3.2</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;   [PASS]  A2. Covariate balance achieved</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;          Detail   : Worst |SMD| = 0.0000 for &#39;ecog&#39;, threshold = 0.10</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;          Reference: NICE TSD 18 Section 3.4 | Austin and Stuart (2015)</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;   [PASS]  A3. Weight optimisation converged</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt;          Detail   : Convergence code: 0</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt;          Reference: NICE TSD 18 Section 3.1</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt;   Summary: 3 PASS | 0 WARN | 0 FAIL</span></span></code></pre></div>
+</div>
+<div id="step-4-dr-maic-estimation" class="section level2" number="3.5">
+<h2><span class="header-section-number">3.5</span> Step 4: DR-MAIC
+Estimation</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">dr_maic</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="at">maic_weights        =</span> w,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">outcome_var         =</span> <span class="st">&quot;response&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">outcome_type        =</span> <span class="st">&quot;binary&quot;</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="at">comparator_estimate =</span> nsclc_agd<span class="sc">$</span>response_rate,</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="at">comparator_se       =</span> nsclc_agd<span class="sc">$</span>response_se,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="at">effect_measure      =</span> <span class="st">&quot;OR&quot;</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>)</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="fu">print</span>(result)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; === Doubly Robust MAIC (drMAIC) ===</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;   Outcome type      : binary</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;   Effect measure    : OR</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;   ESS               : 149.4 / 200</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;   Estimates in target (B) population:</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;     MAIC (IPW)      : 0.3565</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;     STC (g-comp)    : 0.3602</span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;     DR-MAIC         : 0.3565</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;     DR correction   : -0.0038</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt;     Comparator (B)  : 0.3400</span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt;   Indirect Treatment Comparison (A vs B):</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt;     MAIC ITC (OR)    : 0.0726</span></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt;     STC  ITC (OR)    : 0.0890</span></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt;     DR   ITC (OR)    : 0.0726  [SE=0.0349]</span></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt;     95% CI (exp scale): [1.0041, 1.1515]</span></span></code></pre></div>
+<div id="interpreting-the-three-estimators" class="section level3" number="3.5.1">
+<h3><span class="header-section-number">3.5.1</span> Interpreting the
+three estimators</h3>
+<table>
+<colgroup>
+<col width="31%" />
+<col width="37%" />
+<col width="31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estimator</th>
+<th>Description</th>
+<th>Robust to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MAIC (IPW)</strong></td>
+<td>Re-weighted outcome mean</td>
+<td>Outcome model misspecification</td>
+</tr>
+<tr class="even">
+<td><strong>STC (g-comp)</strong></td>
+<td>Outcome model prediction</td>
+<td>Weight misspecification</td>
+</tr>
+<tr class="odd">
+<td><strong>DR-MAIC</strong></td>
+<td>Augmented combination</td>
+<td>Misspecification of <strong>either</strong> component</td>
+</tr>
+</tbody>
+</table>
+<p>The DR augmentation term (the difference between DR and STC)
+quantifies the residual imbalance not captured by the outcome model —
+ideally close to zero.</p>
+</div>
+</div>
+<div id="step-5-bootstrap-confidence-intervals" class="section level2" number="3.6">
+<h2><span class="header-section-number">3.6</span> Step 5: Bootstrap
+Confidence Intervals</h2>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Run 1000 bootstrap replicates (BCa method recommended by NICE TSD 18)</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>boot_res <span class="ot">&lt;-</span> <span class="fu">bootstrap_ci</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">dr_maic_result =</span> result,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">R              =</span> <span class="dv">1000</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">ci_type        =</span> <span class="st">&quot;bca&quot;</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="at">seed           =</span> <span class="dv">2024</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="fu">print</span>(boot_res)</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>boot_res<span class="sc">$</span>boot_plot</span></code></pre></div>
+<pre><code>#&gt; 
+#&gt; === Bootstrap CIs (perc, 95%, R=200) ===
+#&gt;   MAIC ITC (OR): [-0.2562, 0.3690]
+#&gt;   STC  ITC (OR): [-0.2167, 0.3895]
+#&gt;   DR   ITC (OR): [-0.2562, 0.3690]  (SE=0.1578)
+#&gt;   DR ITC (exp scale): [0.7740, 1.4463]</code></pre>
+</div>
+<div id="step-6-sensitivity-analysis" class="section level2" number="3.7">
+<h2><span class="header-section-number">3.7</span> Step 6: Sensitivity
+Analysis</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>sa <span class="ot">&lt;-</span> <span class="fu">sensitivity_analysis</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="at">dr_maic_result   =</span> result,</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">trim_percentiles =</span> <span class="fu">c</span>(<span class="fl">0.90</span>, <span class="fl">0.95</span>, <span class="fl">0.99</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">lovo             =</span> <span class="cn">TRUE</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>)</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; === Sensitivity Analysis: E-value (Unmeasured Confounding) ===</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;   Effect measure    : OR</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;   ITC estimate      : 0.0726</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;   E-value (estimate): 1.233</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;   E-value (CI bound): 1.048</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;   Interpretation: An unmeasured confounder would need a &gt;=1.2-fold association</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;   with BOTH treatment and outcome to fully explain the observed effect.</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; === Sensitivity Analysis: Weight Trimming ===</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;  Trim_pct n_trimmed   ESS theta_dr ITC_dr</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt;        90        17  96.2   0.3916 0.2227</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt;        95        10 116.4   0.3437 0.0165</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt;        99         2 142.1   0.3470 0.0309</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt;       100         0 149.4       NA     NA</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt; === Sensitivity Analysis: Leave-One-Variable-Out (LOVO) ===</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt;  Excluded_var   ESS theta_dr ITC_dr</span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co">#&gt;           age 185.9   0.3860 0.1992</span></span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a><span class="co">#&gt;          ecog 154.9   0.3573 0.0760</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a><span class="co">#&gt;        smoker 151.0   0.3514 0.0503</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(sa<span class="sc">$</span>trim_plot)) sa<span class="sc">$</span>trim_plot</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Weight trimming sensitivity" src="data:image/png;base64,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" alt="Weight trimming sensitivity" />
+<div class="figcaption">Weight trimming sensitivity</div>
+</div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(sa<span class="sc">$</span>lovo_plot)) sa<span class="sc">$</span>lovo_plot</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Leave-one-variable-out sensitivity" src="data:image/png;base64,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" alt="Leave-one-variable-out sensitivity" />
+<div class="figcaption">Leave-one-variable-out sensitivity</div>
+</div>
+<p><strong>E-value interpretation:</strong> An unmeasured confounder
+would need at least a 1.23-fold association with both treatment and
+outcome to fully explain away the observed treatment effect. Values &gt;
+2 generally indicate a robust finding.</p>
+</div>
+<div id="step-7-nice-report" class="section level2" number="3.8">
+<h2><span class="header-section-number">3.8</span> Step 7: NICE
+Report</h2>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">nice_report</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">dr_maic_result   =</span> result,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">bootstrap_result =</span> boot_res,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">sensitivity_result =</span> sa,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">study_a_name     =</span> <span class="st">&quot;KEYNOTE-024 (simulated)&quot;</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">study_b_name     =</span> <span class="st">&quot;IMpower150 (simulated)&quot;</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="at">indication       =</span> <span class="st">&quot;Advanced / Metastatic NSCLC&quot;</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  <span class="at">treatment_a      =</span> <span class="st">&quot;Pembrolizumab (simulated)&quot;</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>  <span class="at">treatment_b      =</span> <span class="st">&quot;Atezo + Bev + Chemo (simulated)&quot;</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>)</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt;   DOUBLY ROBUST MAIC (DR-MAIC) - ANALYSIS REPORT</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt;   Aligned with NICE DSU TSD 18 | Cochrane Handbook Ch.23 | ISPOR</span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt;   Date            : 24 March 2026</span></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt;   Indication      : Advanced / Metastatic NSCLC</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt;   Index trial     : KEYNOTE-024 (simulated) (Pembrolizumab (simulated))</span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt;   Comparator      : IMpower150 (simulated) (Atezo + Bev + Chemo (simulated))</span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt;   Effect measure  : OR</span></span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a><span class="co">#&gt;   Package         : drMAIC v0.1.0</span></span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a><span class="co">#&gt;   1. POPULATION CHARACTERISTICS</span></span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a><span class="co">#&gt;   IPD (Study A)   : n = 200 patients</span></span>
+<span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a><span class="co">#&gt;   AgD (Study B)   : aggregate data</span></span>
+<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a><span class="co">#&gt;   Matching variables and target moments (Study B):</span></span>
+<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a><span class="co">#&gt;   Variable              Target value (Study B)</span></span>
+<span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a><span class="co">#&gt;   --------------------  --------------------</span></span>
+<span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a><span class="co">#&gt;   age                   66.8000</span></span>
+<span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a><span class="co">#&gt;   ecog                  0.5500</span></span>
+<span id="cb13-33"><a href="#cb13-33" tabindex="-1"></a><span class="co">#&gt;   smoker                0.8000</span></span>
+<span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-35"><a href="#cb13-35" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-36"><a href="#cb13-36" tabindex="-1"></a><span class="co">#&gt;   2. WEIGHT ESTIMATION</span></span>
+<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a><span class="co">#&gt;   Method          : Entropy balancing (exponential tilting)</span></span>
+<span id="cb13-39"><a href="#cb13-39" tabindex="-1"></a><span class="co">#&gt;   Convergence     : SUCCESS (code=0)</span></span>
+<span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a><span class="co">#&gt;   n (original)    : 200</span></span>
+<span id="cb13-41"><a href="#cb13-41" tabindex="-1"></a><span class="co">#&gt;   ESS             : 149.4 (74.7% of n)</span></span>
+<span id="cb13-42"><a href="#cb13-42" tabindex="-1"></a><span class="co">#&gt;   Weight range    : [0.1040, 2.8846]</span></span>
+<span id="cb13-43"><a href="#cb13-43" tabindex="-1"></a><span class="co">#&gt;   Weight CV       : 58.4%</span></span>
+<span id="cb13-44"><a href="#cb13-44" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-45"><a href="#cb13-45" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-46"><a href="#cb13-46" tabindex="-1"></a><span class="co">#&gt;   3. COVARIATE BALANCE (NICE TSD 18 FORMAT)</span></span>
+<span id="cb13-47"><a href="#cb13-47" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-48"><a href="#cb13-48" tabindex="-1"></a><span class="co">#&gt;   Variable              |SMD| pre  |SMD| post  Balanced?</span></span>
+<span id="cb13-49"><a href="#cb13-49" tabindex="-1"></a><span class="co">#&gt;   --------------------  --------  --------  ---------</span></span>
+<span id="cb13-50"><a href="#cb13-50" tabindex="-1"></a><span class="co">#&gt;   age                     0.4961    0.0000  [YES]</span></span>
+<span id="cb13-51"><a href="#cb13-51" tabindex="-1"></a><span class="co">#&gt;   ecog                    0.2210    0.0000  [YES]</span></span>
+<span id="cb13-52"><a href="#cb13-52" tabindex="-1"></a><span class="co">#&gt;   smoker                  0.1364    0.0000  [YES]</span></span>
+<span id="cb13-53"><a href="#cb13-53" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-54"><a href="#cb13-54" tabindex="-1"></a><span class="co">#&gt;   Reference threshold: |SMD| &lt; 0.10 per Austin &amp; Stuart (2015)</span></span>
+<span id="cb13-55"><a href="#cb13-55" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-56"><a href="#cb13-56" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-57"><a href="#cb13-57" tabindex="-1"></a><span class="co">#&gt;   4. TREATMENT EFFECT ESTIMATES</span></span>
+<span id="cb13-58"><a href="#cb13-58" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-59"><a href="#cb13-59" tabindex="-1"></a><span class="co">#&gt;   Estimator                               OR</span></span>
+<span id="cb13-60"><a href="#cb13-60" tabindex="-1"></a><span class="co">#&gt;   ------------------------------  ----------</span></span>
+<span id="cb13-61"><a href="#cb13-61" tabindex="-1"></a><span class="co">#&gt;   Standard MAIC (IPW)                 0.0726</span></span>
+<span id="cb13-62"><a href="#cb13-62" tabindex="-1"></a><span class="co">#&gt;   STC (g-computation)                 0.0890</span></span>
+<span id="cb13-63"><a href="#cb13-63" tabindex="-1"></a><span class="co">#&gt;   DR-MAIC (doubly robust)             0.0726  &lt;-- PRIMARY ESTIMATE</span></span>
+<span id="cb13-64"><a href="#cb13-64" tabindex="-1"></a><span class="co">#&gt;   DR augmentation term               -0.0038</span></span>
+<span id="cb13-65"><a href="#cb13-65" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-66"><a href="#cb13-66" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-67"><a href="#cb13-67" tabindex="-1"></a><span class="co">#&gt;   5. UNCERTAINTY QUANTIFICATION (BOOTSTRAP)</span></span>
+<span id="cb13-68"><a href="#cb13-68" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-69"><a href="#cb13-69" tabindex="-1"></a><span class="co">#&gt;   Method          : Bootstrap (R=200, PERC)</span></span>
+<span id="cb13-70"><a href="#cb13-70" tabindex="-1"></a><span class="co">#&gt;   SE (bootstrap)  : 0.1578</span></span>
+<span id="cb13-71"><a href="#cb13-71" tabindex="-1"></a><span class="co">#&gt;   95% CI (OR)  : [-0.2562, 0.3690]</span></span>
+<span id="cb13-72"><a href="#cb13-72" tabindex="-1"></a><span class="co">#&gt;   95% CI (exp)    : [0.7740, 1.4463]</span></span>
+<span id="cb13-73"><a href="#cb13-73" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-74"><a href="#cb13-74" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-75"><a href="#cb13-75" tabindex="-1"></a><span class="co">#&gt;   6. SENSITIVITY ANALYSIS</span></span>
+<span id="cb13-76"><a href="#cb13-76" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-77"><a href="#cb13-77" tabindex="-1"></a><span class="co">#&gt;   E-value (main estimate) : 1.233</span></span>
+<span id="cb13-78"><a href="#cb13-78" tabindex="-1"></a><span class="co">#&gt;   E-value (CI bound)      : 1.048</span></span>
+<span id="cb13-79"><a href="#cb13-79" tabindex="-1"></a><span class="co">#&gt;   Interpretation: Unmeasured confounders with &gt;=1.2-fold association</span></span>
+<span id="cb13-80"><a href="#cb13-80" tabindex="-1"></a><span class="co">#&gt;   with treatment and outcome would be needed to fully explain the result.</span></span>
+<span id="cb13-81"><a href="#cb13-81" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-82"><a href="#cb13-82" tabindex="-1"></a><span class="co">#&gt;   Weight trimming range (ITC_DR): [0.0165, 0.2227]</span></span>
+<span id="cb13-83"><a href="#cb13-83" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-84"><a href="#cb13-84" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-85"><a href="#cb13-85" tabindex="-1"></a><span class="co">#&gt;   7. ASSUMPTIONS AND LIMITATIONS (per NICE TSD 18 / Cochrane)</span></span>
+<span id="cb13-86"><a href="#cb13-86" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-87"><a href="#cb13-87" tabindex="-1"></a><span class="co">#&gt;   1. Transportability: The IPD-weighted population is exchangeable with</span></span>
+<span id="cb13-88"><a href="#cb13-88" tabindex="-1"></a><span class="co">#&gt;      the target population of Study B on all effect-modifying covariates.</span></span>
+<span id="cb13-89"><a href="#cb13-89" tabindex="-1"></a><span class="co">#&gt;      Unverifiable from data alone; clinical expert review required.</span></span>
+<span id="cb13-90"><a href="#cb13-90" tabindex="-1"></a><span class="co">#&gt;      [Cochrane Handbook 23.1.3 / NICE TSD 18 Section 4]</span></span>
+<span id="cb13-91"><a href="#cb13-91" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb13-92"><a href="#cb13-92" tabindex="-1"></a><span class="co">#&gt;   2. No unmeasured effect modifiers: All prognostic factors and effect</span></span>
+<span id="cb13-93"><a href="#cb13-93" tabindex="-1"></a><span class="co">#&gt;      modifiers that differ between populations are included in the</span></span>
+<span id="cb13-94"><a href="#cb13-94" tabindex="-1"></a><span class="co">#&gt;      matching set. E-value quantifies robustness to violations.</span></span>
+<span id="cb13-95"><a href="#cb13-95" tabindex="-1"></a><span class="co">#&gt;      [NICE TSD 18 Assumption A2]</span></span>
+<span id="cb13-96"><a href="#cb13-96" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb13-97"><a href="#cb13-97" tabindex="-1"></a><span class="co">#&gt;   3. Positivity (overlap): Sufficient covariate overlap exists between</span></span>
+<span id="cb13-98"><a href="#cb13-98" tabindex="-1"></a><span class="co">#&gt;      the IPD and AgD target populations. Assessed via ESS and weight</span></span>
+<span id="cb13-99"><a href="#cb13-99" tabindex="-1"></a><span class="co">#&gt;      distribution; extreme ESS loss indicates potential violation.</span></span>
+<span id="cb13-100"><a href="#cb13-100" tabindex="-1"></a><span class="co">#&gt;      [NICE TSD 18 Section 3.2]</span></span>
+<span id="cb13-101"><a href="#cb13-101" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb13-102"><a href="#cb13-102" tabindex="-1"></a><span class="co">#&gt;   4. Consistency (SUTVA): No interference between subjects; treatment</span></span>
+<span id="cb13-103"><a href="#cb13-103" tabindex="-1"></a><span class="co">#&gt;      effect is well-defined. Assumed throughout.</span></span>
+<span id="cb13-104"><a href="#cb13-104" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb13-105"><a href="#cb13-105" tabindex="-1"></a><span class="co">#&gt;   5. Correct model specification (double robustness): DR-MAIC is</span></span>
+<span id="cb13-106"><a href="#cb13-106" tabindex="-1"></a><span class="co">#&gt;      consistent if EITHER the weight model OR the outcome regression</span></span>
+<span id="cb13-107"><a href="#cb13-107" tabindex="-1"></a><span class="co">#&gt;      model is correctly specified. Sensitivity to specification</span></span>
+<span id="cb13-108"><a href="#cb13-108" tabindex="-1"></a><span class="co">#&gt;      assessed via the DR augmentation term and LOVO analysis.</span></span>
+<span id="cb13-109"><a href="#cb13-109" tabindex="-1"></a><span class="co">#&gt;      [Remiro-Azocar et al., 2022 Stat Med] </span></span>
+<span id="cb13-110"><a href="#cb13-110" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-111"><a href="#cb13-111" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-112"><a href="#cb13-112" tabindex="-1"></a><span class="co">#&gt;   8. METHODS PARAGRAPH (for submission)</span></span>
+<span id="cb13-113"><a href="#cb13-113" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span>
+<span id="cb13-114"><a href="#cb13-114" tabindex="-1"></a><span class="co">#&gt;   A doubly robust matching-adjusted indirect comparison (DR-MAIC) was</span></span>
+<span id="cb13-115"><a href="#cb13-115" tabindex="-1"></a><span class="co">#&gt;   conducted to estimate the comparative effectiveness of Pembrolizumab (simulated) (KEYNOTE-024 (simulated)) versus</span></span>
+<span id="cb13-116"><a href="#cb13-116" tabindex="-1"></a><span class="co">#&gt;   Atezo + Bev + Chemo (simulated) (IMpower150 (simulated)) in patients with Advanced / Metastatic NSCLC. Individual patient data (IPD; n=200) from</span></span>
+<span id="cb13-117"><a href="#cb13-117" tabindex="-1"></a><span class="co">#&gt;   KEYNOTE-024 (simulated) were reweighted to match the aggregate baseline characteristics of IMpower150 (simulated)</span></span>
+<span id="cb13-118"><a href="#cb13-118" tabindex="-1"></a><span class="co">#&gt;   by estimating entropy balancing weights (Signorovitch et al., 2010) for</span></span>
+<span id="cb13-119"><a href="#cb13-119" tabindex="-1"></a><span class="co">#&gt;   the following effect-modifying covariates: age, ecog, smoker. The effective sample size</span></span>
+<span id="cb13-120"><a href="#cb13-120" tabindex="-1"></a><span class="co">#&gt;   (ESS) after reweighting was 149.4 (74.7% of original n). Covariate balance</span></span>
+<span id="cb13-121"><a href="#cb13-121" tabindex="-1"></a><span class="co">#&gt;   was assessed using absolute standardised mean differences (|SMD|), with</span></span>
+<span id="cb13-122"><a href="#cb13-122" tabindex="-1"></a><span class="co">#&gt;   a threshold of 0.10 per Austin and Stuart (2015).</span></span>
+<span id="cb13-123"><a href="#cb13-123" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-124"><a href="#cb13-124" tabindex="-1"></a><span class="co">#&gt;   A doubly robust (DR/augmented MAIC) estimator was applied, combining</span></span>
+<span id="cb13-125"><a href="#cb13-125" tabindex="-1"></a><span class="co">#&gt;   inverse probability weighting (standard MAIC) with outcome regression</span></span>
+<span id="cb13-126"><a href="#cb13-126" tabindex="-1"></a><span class="co">#&gt;   (standardised treatment comparison, STC) in a single estimator that is</span></span>
+<span id="cb13-127"><a href="#cb13-127" tabindex="-1"></a><span class="co">#&gt;   consistent under misspecification of either component (Lunceford &amp;</span></span>
+<span id="cb13-128"><a href="#cb13-128" tabindex="-1"></a><span class="co">#&gt;   Davidian, 2004; Tan, 2010; Remiro-Azocar et al., 2022). The indirect</span></span>
+<span id="cb13-129"><a href="#cb13-129" tabindex="-1"></a><span class="co">#&gt;   treatment comparison was expressed as the OR. Uncertainty was quantified</span></span>
+<span id="cb13-130"><a href="#cb13-130" tabindex="-1"></a><span class="co">#&gt;   using bias-corrected and accelerated (BCa) bootstrap confidence intervals</span></span>
+<span id="cb13-131"><a href="#cb13-131" tabindex="-1"></a><span class="co">#&gt;   (Efron &amp; Tibshirani, 1993). Sensitivity analyses included E-value</span></span>
+<span id="cb13-132"><a href="#cb13-132" tabindex="-1"></a><span class="co">#&gt;   computation (VanderWeele &amp; Ding, 2017), weight trimming at the 90th,</span></span>
+<span id="cb13-133"><a href="#cb13-133" tabindex="-1"></a><span class="co">#&gt;   95th and 99th percentile, and leave-one-variable-out analysis.</span></span>
+<span id="cb13-134"><a href="#cb13-134" tabindex="-1"></a><span class="co">#&gt;   All analyses were conducted in R using the drMAIC package v0.1.0,</span></span>
+<span id="cb13-135"><a href="#cb13-135" tabindex="-1"></a><span class="co">#&gt;   in accordance with NICE DSU Technical Support Document 18 (Phillippo</span></span>
+<span id="cb13-136"><a href="#cb13-136" tabindex="-1"></a><span class="co">#&gt;   et al., 2016) and Cochrane Handbook Chapter 23 guidance.</span></span>
+<span id="cb13-137"><a href="#cb13-137" tabindex="-1"></a><span class="co">#&gt; ======================================================================</span></span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="advanced-usage" class="section level1" number="4">
+<h1><span class="header-section-number">4</span> Advanced Usage</h1>
+<div id="adding-second-moment-matching-mean-sd" class="section level2" number="4.1">
+<h2><span class="header-section-number">4.1</span> Adding second-moment
+matching (mean + SD)</h2>
+<p>For continuous variables, you can match on both mean and standard
+deviation:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>w2 <span class="ot">&lt;-</span> <span class="fu">compute_weights</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="at">ipd            =</span> nsclc_ipd,</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">target_moments =</span> <span class="fu">c</span>(<span class="at">age    =</span> nsclc_agd<span class="sc">$</span>mean_age,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>                     <span class="at">age_sd =</span> nsclc_agd<span class="sc">$</span>sd_age,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>                     <span class="at">ecog   =</span> nsclc_agd<span class="sc">$</span>prop_ecog1,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>                     <span class="at">smoker =</span> nsclc_agd<span class="sc">$</span>prop_smoker),</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="at">match_vars      =</span> <span class="fu">c</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;ecog&quot;</span>, <span class="st">&quot;smoker&quot;</span>),</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="at">match_var_types =</span> <span class="fu">c</span>(<span class="at">age =</span> <span class="st">&quot;mean_sd&quot;</span>, <span class="at">ecog =</span> <span class="st">&quot;proportion&quot;</span>, <span class="at">smoker =</span> <span class="st">&quot;proportion&quot;</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="additional-prognostic-covariates-in-outcome-model" class="section level2" number="4.2">
+<h2><span class="header-section-number">4.2</span> Additional prognostic
+covariates in outcome model</h2>
+<p>Including additional prognostic variables in the outcome model can
+improve efficiency of the DR estimator (even without including them in
+matching):</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>result2 <span class="ot">&lt;-</span> <span class="fu">dr_maic</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="at">maic_weights          =</span> w,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">outcome_var           =</span> <span class="st">&quot;response&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="at">outcome_type          =</span> <span class="st">&quot;binary&quot;</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">comparator_estimate   =</span> nsclc_agd<span class="sc">$</span>response_rate,</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  <span class="at">comparator_se         =</span> nsclc_agd<span class="sc">$</span>response_se,</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="at">additional_covariates =</span> <span class="fu">c</span>(<span class="st">&quot;pdl1_high&quot;</span>, <span class="st">&quot;prior_lines&quot;</span>),  <span class="co"># efficiency gain</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>  <span class="at">effect_measure        =</span> <span class="st">&quot;OR&quot;</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="time-to-event-outcomes" class="section level2" number="4.3">
+<h2><span class="header-section-number">4.3</span> Time-to-event
+outcomes</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>result_os <span class="ot">&lt;-</span> <span class="fu">dr_maic</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="at">maic_weights        =</span> w,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">outcome_var         =</span> <span class="st">&quot;os_event&quot;</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">outcome_type        =</span> <span class="st">&quot;tte&quot;</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">time_var            =</span> <span class="st">&quot;os_time&quot;</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  <span class="at">comparator_estimate =</span> <span class="fu">log</span>(<span class="fl">0.78</span>),  <span class="co"># log-HR from comparator</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  <span class="at">comparator_se       =</span> <span class="fl">0.12</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>  <span class="at">effect_measure      =</span> <span class="st">&quot;HR&quot;</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>)</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="reporting-checklist" class="section level1" number="5">
+<h1><span class="header-section-number">5</span> Reporting
+Checklist</h1>
+<p>Per NICE DSU TSD 18 and ISPOR guidance, a complete DR-MAIC submission
+should include:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Justification for choice of matching
+variables (clinical rationale)</label></li>
+<li><label><input type="checkbox"></input>ESS and % of original n</label></li>
+<li><label><input type="checkbox"></input>Love plot of SMDs before and after
+weighting</label></li>
+<li><label><input type="checkbox"></input>Primary DR-MAIC estimate with
+bootstrap 95% CI (BCa)</label></li>
+<li><label><input type="checkbox"></input>Comparison of MAIC, STC, and DR-MAIC
+estimates</label></li>
+<li><label><input type="checkbox"></input>DR augmentation term (evidence of
+model concordance)</label></li>
+<li><label><input type="checkbox"></input>E-value for unmeasured
+confounding</label></li>
+<li><label><input type="checkbox"></input>Weight trimming sensitivity
+analysis</label></li>
+<li><label><input type="checkbox"></input>Leave-one-variable-out sensitivity
+analysis</label></li>
+<li><label><input type="checkbox"></input>Clear statement of assumptions and
+limitations</label></li>
+</ul>
+<hr />
+</div>
+<div id="references" class="section level1" number="6">
+<h1><span class="header-section-number">6</span> References</h1>
+<div id="refs">
+
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,10 +1,10 @@
 Package: drMAIC
+Language: en-GB
 Title: Doubly Robust Matching-Adjusted Indirect Comparison for HTA
 Version: 0.1.0
 Authors@R: 
-    person("HEOR Statistician", email = "heor@example.com", 
-           role = c("aut", "cre"),
-           comment = c(ORCID = "0000-0000-0000-0000"))
+    person("Anupama","Singh", email = "anupama.singh@pharmacoevidence.com", 
+           role = c("aut", "cre"))
 Description: Implements Doubly Robust Matching-Adjusted Indirect Comparison 
     (DR-MAIC) for population-adjusted indirect treatment comparisons in health 
     technology appraisal (HTA). The package provides: (1) standard MAIC via 
@@ -21,7 +21,7 @@ Description: Implements Doubly Robust Matching-Adjusted Indirect Comparison
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.1
+RoxygenNote: 7.3.3
 Depends: 
     R (>= 4.0.0)
 Imports:
@@ -36,6 +36,5 @@ Suggests:
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 LazyData: true
-URL: https://github.com/heor/drMAIC
-BugReports: https://github.com/heor/drMAIC/issues
-
+URL: https://github.com/Anupama-Singh01/drMAIC
+BugReports: https://github.com/Anupama-Singh01/drMAIC/issues

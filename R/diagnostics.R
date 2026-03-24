@@ -21,7 +21,7 @@
 #'   `"love"` (Love plot of SMDs), `"weights"` (weight distribution),
 #'   `"balance"` (balance table), `"all"` (default — produces all).
 #' @param threshold Numeric; SMD threshold line on Love plot. Default 0.1
-#'   (standard threshold used by NICE and Austin & Stuart, 2015).
+#'   (standard threshold used by NICE and Austin and Stuart, 2015).
 #' @param title_suffix Optional character string appended to plot titles.
 #'
 #' @return A list of class `"maic_diagnostics"` containing:

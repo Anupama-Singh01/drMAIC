@@ -6,14 +6,14 @@
 #'
 #' @details
 #' The report includes the following sections:
-#' 1. **Study and population characteristics** — IPD summary and AgD target moments
-#' 2. **Weight estimation** — ESS, convergence, moment-matching results
-#' 3. **Covariate balance** — SMD table (NICE TSD 18 format)
-#' 4. **Treatment effect estimates** — MAIC, STC, and DR-MAIC ITCs
-#' 5. **Uncertainty** — Bootstrap CIs (if provided)
-#' 6. **Sensitivity analysis** — E-values and trimming (if provided)
-#' 7. **Assumptions and limitations** — per NICE and Cochrane guidance
-#' 8. **Methods description** — citable methods paragraph
+#' 1. **Study and population characteristics** - IPD summary and AgD target moments
+#' 2. **Weight estimation** - ESS, convergence, moment-matching results
+#' 3. **Covariate balance** - SMD table (NICE TSD 18 format)
+#' 4. **Treatment effect estimates** - MAIC, STC, and DR-MAIC ITCs
+#' 5. **Uncertainty** - Bootstrap CIs (if provided)
+#' 6. **Sensitivity analysis** - E-values and trimming (if provided)
+#' 7. **Assumptions and limitations** - per NICE and Cochrane guidance
+#' 8. **Methods description** - citable methods paragraph
 #'
 #' @param dr_maic_result An object of class `"dr_maic"`.
 #' @param bootstrap_result Optional object of class `"maic_bootstrap"` from [bootstrap_ci()].
@@ -87,7 +87,7 @@ nice_report <- function(dr_maic_result,
   s   <- function(...) cat(sprintf(...))
 
   cat(sep)
-  cat("  DOUBLY ROBUST MAIC (DR-MAIC) — ANALYSIS REPORT\n")
+  cat("  DOUBLY ROBUST MAIC (DR-MAIC) - ANALYSIS REPORT\n")
   cat("  Aligned with NICE DSU TSD 18 | Cochrane Handbook Ch.23 | ISPOR\n")
   cat(sep)
   s("  Date            : %s\n", submission_date)
@@ -216,7 +216,7 @@ nice_report <- function(dr_maic_result,
     "   consistent if EITHER the weight model OR the outcome regression",
     "   model is correctly specified. Sensitivity to specification",
     "   assessed via the DR augmentation term and LOVO analysis.",
-    "   [Remiro-Azócar et al., 2022 Stat Med]"
+    "   [Remiro-Azocar et al., 2022 Stat Med]"
   )
   cat(paste0("  ", assumptions, collapse = "\n"), "\n")
 
@@ -237,7 +237,7 @@ nice_report <- function(dr_maic_result,
 
 #' @export
 print.nice_report <- function(x, ...) {
-  cat("NICE Report — DR-MAIC\n")
+  cat("NICE Report - DR-MAIC\n")
   cat("  Studies:", x$study_a, "vs", x$study_b, "\n")
   invisible(x)
 }
@@ -259,7 +259,7 @@ print.nice_report <- function(x, ...) {
   inverse probability weighting (standard MAIC) with outcome regression
   (standardised treatment comparison, STC) in a single estimator that is
   consistent under misspecification of either component (Lunceford &
-  Davidian, 2004; Tan, 2010; Remiro-Azócar et al., 2022). The indirect
+  Davidian, 2004; Tan, 2010; Remiro-Azocar et al., 2022). The indirect
   treatment comparison was expressed as the %s. Uncertainty was quantified
   using bias-corrected and accelerated (BCa) bootstrap confidence intervals
   (Efron & Tibshirani, 1993). Sensitivity analyses included E-value

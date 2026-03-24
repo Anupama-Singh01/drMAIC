@@ -1,0 +1,616 @@
+
+R version 4.5.3 (2026-03-11 ucrt) -- "Reassured Reassurer"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> pkgname <- "drMAIC"
+> source(file.path(R.home("share"), "R", "examples-header.R"))
+> options(warn = 1)
+> options(pager = "console")
+> base::assign(".ExTimings", "drMAIC-Ex.timings", pos = 'CheckExEnv')
+> base::cat("name\tuser\tsystem\telapsed\n", file=base::get(".ExTimings", pos = 'CheckExEnv'))
+> base::assign(".format_ptime",
++ function(x) {
++   if(!is.na(x[4L])) x[1L] <- x[1L] + x[4L]
++   if(!is.na(x[5L])) x[2L] <- x[2L] + x[5L]
++   options(OutDec = '.')
++   format(x[1L:3L], digits = 7L)
++ },
++ pos = 'CheckExEnv')
+> 
+> ### * </HEADER>
+> library('drMAIC')
+> 
+> base::assign(".oldSearch", base::search(), pos = 'CheckExEnv')
+> base::assign(".old_wd", base::getwd(), pos = 'CheckExEnv')
+> cleanEx()
+> nameEx("bootstrap_ci")
+> ### * bootstrap_ci
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: bootstrap_ci
+> ### Title: Bootstrap Confidence Intervals for DR-MAIC
+> ### Aliases: bootstrap_ci
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> data(nsclc_ipd); data(nsclc_agd)
+> w   <- compute_weights(nsclc_ipd,
++          c(age = nsclc_agd$mean_age, ecog = nsclc_agd$prop_ecog1,
++            smoker = nsclc_agd$prop_smoker), c("age","ecog","smoker"))
+
+[drMAIC] Weight computation complete
+  n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0
+> res <- dr_maic(w, "response", "binary",
++                comparator_estimate = nsclc_agd$response_rate,
++                comparator_se       = nsclc_agd$response_se)
+> boot_res <- bootstrap_ci(res, R = 500, seed = 42)
+
+[drMAIC] Running 500 bootstrap replicates (bca CIs)...
+  Completed: 500 valid / 500 replicates
+
+  95% Bootstrap CIs (bca method):
+    MAIC ITC: 0.0726  [-0.2650, 0.4059]
+    STC  ITC: 0.0890  [-0.2406, 0.4201]
+    DR   ITC: 0.0726  [-0.2650, 0.4059]  SE=0.1750
+    DR   ITC (exp): 1.0753  [0.7672, 1.5006]
+> print(boot_res)
+
+=== Bootstrap CIs (bca, 95%, R=500) ===
+  MAIC ITC (OR): [-0.2650, 0.4059]
+  STC  ITC (OR): [-0.2406, 0.4201]
+  DR   ITC (OR): [-0.2650, 0.4059]  (SE=0.1750)
+  DR ITC (exp scale): [0.7672, 1.5006]
+> boot_res$boot_plot
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("bootstrap_ci", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("compute_weights")
+> ### * compute_weights
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: compute_weights
+> ### Title: Compute MAIC Weights via Entropy Balancing
+> ### Aliases: compute_weights
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> # Load example NSCLC dataset
+> data(nsclc_ipd)
+> data(nsclc_agd)
+> 
+> # Target moments from AgD comparator trial
+> target <- c(
++   age     = nsclc_agd$mean_age,
++   ecog    = nsclc_agd$prop_ecog1,
++   smoker  = nsclc_agd$prop_smoker
++ )
+> 
+> # Compute MAIC weights
+> w <- compute_weights(
++   ipd            = nsclc_ipd,
++   target_moments = target,
++   match_vars     = c("age", "ecog", "smoker")
++ )
+
+[drMAIC] Weight computation complete
+  n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0
+> print(w)
+
+=== MAIC Weights (drMAIC) ===
+  Matched variables   : age, ecog, smoker
+  Original n          : 200
+  Effective sample size (ESS): 149.4 (74.7%)
+  Convergence code    : 0 (OK)
+
+  Covariate balance (|SMD|):
+ Variable Before After
+      age  0.496     0
+     ecog  0.221     0
+   smoker  0.136     0
+
+> summary(w)
+
+=== MAIC Weight Summary ===
+  Min weight    : 0.1040
+  Max weight    : 2.8846
+  Mean weight   : 0.8590
+  Weight CV     : 58.36%
+  ESS           : 149.4 / 200 (74.7%)
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("compute_weights", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("dr_maic")
+> ### * dr_maic
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: dr_maic
+> ### Title: Doubly Robust MAIC Estimation
+> ### Aliases: dr_maic
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> data(nsclc_ipd)
+> data(nsclc_agd)
+> 
+> # Step 1: Compute weights
+> w <- compute_weights(
++   ipd            = nsclc_ipd,
++   target_moments = c(age = nsclc_agd$mean_age,
++                      ecog   = nsclc_agd$prop_ecog1,
++                      smoker = nsclc_agd$prop_smoker),
++   match_vars     = c("age", "ecog", "smoker")
++ )
+
+[drMAIC] Weight computation complete
+  n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0
+> 
+> # Step 2: DR-MAIC for binary outcome
+> res <- dr_maic(
++   maic_weights         = w,
++   outcome_var          = "response",
++   outcome_type         = "binary",
++   comparator_estimate  = nsclc_agd$response_rate,
++   comparator_se        = nsclc_agd$response_se,
++   effect_measure       = "OR"
++ )
+> print(res)
+
+=== Doubly Robust MAIC (drMAIC) ===
+  Outcome type      : binary
+  Effect measure    : OR
+  ESS               : 149.4 / 200
+
+  Estimates in target (B) population:
+    MAIC (IPW)      : 0.3565
+    STC (g-comp)    : 0.3602
+    DR-MAIC         : 0.3565
+    DR correction   : -0.0038
+    Comparator (B)  : 0.3400
+
+  Indirect Treatment Comparison (A vs B):
+    MAIC ITC (OR)    : 0.0726
+    STC  ITC (OR)    : 0.0890
+    DR   ITC (OR)    : 0.0726  [SE=0.0349]
+    95% CI (exp scale): [1.0041, 1.1515]
+
+> summary(res)
+
+=== DR-MAIC Model Summary ===
+
+=== Doubly Robust MAIC (drMAIC) ===
+  Outcome type      : binary
+  Effect measure    : OR
+  ESS               : 149.4 / 200
+
+  Estimates in target (B) population:
+    MAIC (IPW)      : 0.3565
+    STC (g-comp)    : 0.3602
+    DR-MAIC         : 0.3565
+    DR correction   : -0.0038
+    Comparator (B)  : 0.3400
+
+  Indirect Treatment Comparison (A vs B):
+    MAIC ITC (OR)    : 0.0726
+    STC  ITC (OR)    : 0.0890
+    DR   ITC (OR)    : 0.0726  [SE=0.0349]
+    95% CI (exp scale): [1.0041, 1.1515]
+
+--- Outcome model (STC component) ---
+               Estimate Std. Error    z value  Pr(>|z|)
+(Intercept)  0.72049699 1.01850938  0.7074034 0.4793158
+age         -0.02562790 0.01617816 -1.5841050 0.1131698
+ecog         0.03891705 0.29936117  0.1300003 0.8965662
+smoker       0.48179892 0.34983137  1.3772319 0.1684406
+
+--- DR augmentation diagnostics ---
+  DR correction term         : -0.003772
+  |DR - MAIC| / MAIC         : 0.00%
+  |DR - STC|  / STC          : 1.05%
+  (Large discordance suggests model misspecification in at least one component)
+> 
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("dr_maic", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("maic_diagnostics")
+> ### * maic_diagnostics
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: maic_diagnostics
+> ### Title: Covariate Balance Diagnostics for MAIC
+> ### Aliases: maic_diagnostics
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> data(nsclc_ipd)
+> data(nsclc_agd)
+> 
+> w <- compute_weights(
++   ipd            = nsclc_ipd,
++   target_moments = c(age = nsclc_agd$mean_age,
++                      ecog = nsclc_agd$prop_ecog1,
++                      smoker = nsclc_agd$prop_smoker),
++   match_vars     = c("age", "ecog", "smoker")
++ )
+
+[drMAIC] Weight computation complete
+  n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0
+> 
+> diag <- maic_diagnostics(w)
+
+=== Covariate Balance Diagnostics ===
+  n_original     : 200
+  ESS            : 149.4 (74.7% of n)
+  SMD threshold  : 0.10
+  Vars balanced  : 3 / 3
+
+  Balance table (|SMD|):
+ Variable Abs_SMD_before Abs_SMD_after Balanced
+      age         0.4961             0     TRUE
+     ecog         0.2210             0     TRUE
+   smoker         0.1364             0     TRUE
+
+  Weight statistics:
+    Min      : 0.1040
+    Median   : 0.7301
+    Max      : 2.8846
+    CV       : 58.36%
+    >5x mean : 0 patients (0.0%)
+
+> print(diag)
+
+=== MAIC Diagnostics Summary ===
+  ESS: 149.4 (74.7%)
+  Balanced variables: 3 (|SMD| < 0.10)
+  All covariates balanced. [GOOD]
+> diag$love_plot
+> diag$weight_plot
+> 
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("maic_diagnostics", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("nice_report")
+> ### * nice_report
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: nice_report
+> ### Title: Generate NICE/HTA Submission-Ready Report
+> ### Aliases: nice_report
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> data(nsclc_ipd); data(nsclc_agd)
+> w   <- compute_weights(nsclc_ipd,
++          c(age = nsclc_agd$mean_age, ecog = nsclc_agd$prop_ecog1,
++            smoker = nsclc_agd$prop_smoker), c("age","ecog","smoker"))
+
+[drMAIC] Weight computation complete
+  n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0
+> res <- dr_maic(w, "response", "binary",
++                comparator_estimate = nsclc_agd$response_rate,
++                comparator_se       = nsclc_agd$response_se)
+> nice_report(res,
++             study_a_name  = "KEYNOTE-024",
++             study_b_name  = "IMpower150",
++             indication    = "Advanced NSCLC",
++             treatment_a   = "Pembrolizumab",
++             treatment_b   = "Atezolizumab + Bevacizumab + Chemo")
+======================================================================
+  DOUBLY ROBUST MAIC (DR-MAIC) - ANALYSIS REPORT
+  Aligned with NICE DSU TSD 18 | Cochrane Handbook Ch.23 | ISPOR
+======================================================================
+  Date            : 24 March 2026
+  Indication      : Advanced NSCLC
+  Index trial     : KEYNOTE-024 (Pembrolizumab)
+  Comparator      : IMpower150 (Atezolizumab + Bevacizumab + Chemo)
+  Effect measure  : OR
+  Package         : drMAIC v0.1.0
+
+======================================================================
+  1. POPULATION CHARACTERISTICS
+======================================================================
+  IPD (Study A)   : n = 200 patients
+  AgD (Study B)   : aggregate data
+
+  Matching variables and target moments (Study B):
+  Variable              Target value (Study B)
+  --------------------  --------------------
+  age                   66.8000
+  ecog                  0.5500
+  smoker                0.8000
+
+======================================================================
+  2. WEIGHT ESTIMATION
+======================================================================
+  Method          : Entropy balancing (exponential tilting)
+  Convergence     : SUCCESS (code=0)
+  n (original)    : 200
+  ESS             : 149.4 (74.7% of n)
+  Weight range    : [0.1040, 2.8846]
+  Weight CV       : 58.4%
+
+======================================================================
+  3. COVARIATE BALANCE (NICE TSD 18 FORMAT)
+======================================================================
+  Variable              |SMD| pre  |SMD| post  Balanced?
+  --------------------  --------  --------  ---------
+  age                     0.4961    0.0000  [YES]
+  ecog                    0.2210    0.0000  [YES]
+  smoker                  0.1364    0.0000  [YES]
+
+  Reference threshold: |SMD| < 0.10 per Austin & Stuart (2015)
+
+======================================================================
+  4. TREATMENT EFFECT ESTIMATES
+======================================================================
+  Estimator                               OR
+  ------------------------------  ----------
+  Standard MAIC (IPW)                 0.0726
+  STC (g-computation)                 0.0890
+  DR-MAIC (doubly robust)             0.0726  <-- PRIMARY ESTIMATE
+  DR augmentation term               -0.0038
+
+  5. UNCERTAINTY QUANTIFICATION
+======================================================================
+  SE (analytic)   : 0.0349
+  95% CI         : [0.0041, 0.1411]
+  NOTE: Bootstrap CIs recommended per NICE TSD 18.
+        Run bootstrap_ci() for more robust uncertainty estimates.
+
+======================================================================
+  7. ASSUMPTIONS AND LIMITATIONS (per NICE TSD 18 / Cochrane)
+======================================================================
+  1. Transportability: The IPD-weighted population is exchangeable with
+     the target population of Study B on all effect-modifying covariates.
+     Unverifiable from data alone; clinical expert review required.
+     [Cochrane Handbook 23.1.3 / NICE TSD 18 Section 4]
+  
+  2. No unmeasured effect modifiers: All prognostic factors and effect
+     modifiers that differ between populations are included in the
+     matching set. E-value quantifies robustness to violations.
+     [NICE TSD 18 Assumption A2]
+  
+  3. Positivity (overlap): Sufficient covariate overlap exists between
+     the IPD and AgD target populations. Assessed via ESS and weight
+     distribution; extreme ESS loss indicates potential violation.
+     [NICE TSD 18 Section 3.2]
+  
+  4. Consistency (SUTVA): No interference between subjects; treatment
+     effect is well-defined. Assumed throughout.
+  
+  5. Correct model specification (double robustness): DR-MAIC is
+     consistent if EITHER the weight model OR the outcome regression
+     model is correctly specified. Sensitivity to specification
+     assessed via the DR augmentation term and LOVO analysis.
+     [Remiro-Azocar et al., 2022 Stat Med] 
+
+======================================================================
+  8. METHODS PARAGRAPH (for submission)
+======================================================================
+  A doubly robust matching-adjusted indirect comparison (DR-MAIC) was
+  conducted to estimate the comparative effectiveness of Pembrolizumab (KEYNOTE-024) versus
+  Atezolizumab + Bevacizumab + Chemo (IMpower150) in patients with Advanced NSCLC. Individual patient data (IPD; n=200) from
+  KEYNOTE-024 were reweighted to match the aggregate baseline characteristics of IMpower150
+  by estimating entropy balancing weights (Signorovitch et al., 2010) for
+  the following effect-modifying covariates: age, ecog, smoker. The effective sample size
+  (ESS) after reweighting was 149.4 (74.7% of original n). Covariate balance
+  was assessed using absolute standardised mean differences (|SMD|), with
+  a threshold of 0.10 per Austin and Stuart (2015).
+
+  A doubly robust (DR/augmented MAIC) estimator was applied, combining
+  inverse probability weighting (standard MAIC) with outcome regression
+  (standardised treatment comparison, STC) in a single estimator that is
+  consistent under misspecification of either component (Lunceford &
+  Davidian, 2004; Tan, 2010; Remiro-Azocar et al., 2022). The indirect
+  treatment comparison was expressed as the OR. Uncertainty was quantified
+  using bias-corrected and accelerated (BCa) bootstrap confidence intervals
+  (Efron & Tibshirani, 1993). Sensitivity analyses included E-value
+  computation (VanderWeele & Ding, 2017), weight trimming at the 90th,
+  95th and 99th percentile, and leave-one-variable-out analysis.
+  All analyses were conducted in R using the drMAIC package v0.1.0,
+  in accordance with NICE DSU Technical Support Document 18 (Phillippo
+  et al., 2016) and Cochrane Handbook Chapter 23 guidance.
+======================================================================
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("nice_report", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("nsclc_agd")
+> ### * nsclc_agd
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: nsclc_agd
+> ### Title: Simulated NSCLC Aggregate Data (Study B — Comparator)
+> ### Aliases: nsclc_agd
+> ### Keywords: datasets
+> 
+> ### ** Examples
+> 
+> data(nsclc_agd)
+> str(nsclc_agd)
+List of 11
+ $ mean_age        : num 66.8
+ $ sd_age          : num 8.5
+ $ prop_ecog1      : num 0.55
+ $ prop_smoker     : num 0.8
+ $ prop_pdl1_high  : num 0.48
+ $ prop_prior_lines: num 0.52
+ $ response_rate   : num 0.34
+ $ response_se     : num 0.0348
+ $ n_agd           : num 185
+ $ os_median       : num 14.2
+ $ os_hr_ref       : num NA
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("nsclc_agd", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("nsclc_ipd")
+> ### * nsclc_ipd
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: nsclc_ipd
+> ### Title: Simulated NSCLC Individual Patient Data (Study A)
+> ### Aliases: nsclc_ipd
+> ### Keywords: datasets
+> 
+> ### ** Examples
+> 
+> data(nsclc_ipd)
+> head(nsclc_ipd)
+  patient_id age ecog smoker pdl1_high prior_lines response os_time os_event
+1          1  71    0      0         0           1        0   22.26        0
+2          2  66    1      0         1           0        0   13.96        1
+3          3  61    1      1         0           0        1    3.49        1
+4          4  60    1      1         1           1        1    7.46        1
+5          5  72    0      1         0           1        1   14.07        1
+6          6  74    0      1         0           0        1    5.16        1
+> summary(nsclc_ipd)
+   patient_id          age             ecog          smoker       pdl1_high    
+ Min.   :  1.00   Min.   :33.00   Min.   :0.00   Min.   :0.00   Min.   :0.000  
+ 1st Qu.: 50.75   1st Qu.:56.00   1st Qu.:0.00   1st Qu.:0.00   1st Qu.:0.000  
+ Median :100.50   Median :62.50   Median :0.00   Median :1.00   Median :1.000  
+ Mean   :100.50   Mean   :62.23   Mean   :0.44   Mean   :0.74   Mean   :0.555  
+ 3rd Qu.:150.25   3rd Qu.:68.00   3rd Qu.:1.00   3rd Qu.:1.00   3rd Qu.:1.000  
+ Max.   :200.00   Max.   :84.00   Max.   :1.00   Max.   :1.00   Max.   :1.000  
+  prior_lines       response       os_time          os_event    
+ Min.   :0.000   Min.   :0.00   Min.   : 0.110   Min.   :0.000  
+ 1st Qu.:0.000   1st Qu.:0.00   1st Qu.: 4.657   1st Qu.:1.000  
+ Median :0.000   Median :0.00   Median : 8.980   Median :1.000  
+ Mean   :0.365   Mean   :0.38   Mean   : 9.919   Mean   :0.895  
+ 3rd Qu.:1.000   3rd Qu.:1.00   3rd Qu.:14.508   3rd Qu.:1.000  
+ Max.   :1.000   Max.   :1.00   Max.   :30.260   Max.   :1.000  
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("nsclc_ipd", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("sensitivity_analysis")
+> ### * sensitivity_analysis
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: sensitivity_analysis
+> ### Title: Sensitivity Analysis for DR-MAIC
+> ### Aliases: sensitivity_analysis
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> data(nsclc_ipd)
+> data(nsclc_agd)
+> 
+> w   <- compute_weights(nsclc_ipd,
++          c(age = nsclc_agd$mean_age, ecog = nsclc_agd$prop_ecog1,
++            smoker = nsclc_agd$prop_smoker),
++          c("age","ecog","smoker"))
+
+[drMAIC] Weight computation complete
+  n_original = 200 | ESS = 149.4 (74.7%) | Convergence: 0
+> res <- dr_maic(w, "response", "binary",
++                comparator_estimate = nsclc_agd$response_rate,
++                comparator_se       = nsclc_agd$response_se)
+> sa  <- sensitivity_analysis(res)
+
+=== Sensitivity Analysis: E-value (Unmeasured Confounding) ===
+  Effect measure    : OR
+  ITC estimate      : 0.0726
+  E-value (estimate): 1.233
+  E-value (CI bound): 1.048
+  Interpretation: An unmeasured confounder would need a >=1.2-fold association
+  with BOTH treatment and outcome to fully explain the observed effect.
+
+=== Sensitivity Analysis: Weight Trimming ===
+ Trim_pct n_trimmed   ESS theta_dr ITC_dr
+       90        17  96.2   0.3916 0.2227
+       95        10 116.4   0.3437 0.0165
+       99         2 142.1   0.3470 0.0309
+      100         0 149.4       NA     NA
+
+=== Sensitivity Analysis: Leave-One-Variable-Out (LOVO) ===
+ Excluded_var   ESS theta_dr ITC_dr
+          age 185.9   0.3860 0.1992
+         ecog 154.9   0.3573 0.0760
+       smoker 151.0   0.3514 0.0503
+> sa$evalue
+[1] 1.232768
+> sa$trim_plot
+> 
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("sensitivity_analysis", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> ### * <FOOTER>
+> ###
+> cleanEx()
+> options(digits = 7L)
+> base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
+Time elapsed:  3.63 0.11 3.86 NA NA 
+> grDevices::dev.off()
+null device 
+          1 
+> ###
+> ### Local variables: ***
+> ### mode: outline-minor ***
+> ### outline-regexp: "\\(> \\)?### [*]+" ***
+> ### End: ***
+> quit('no')
